@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le cahier dans la poche : ce que disent les 32 rubriques du cahier de doléances, où déposer la sienne, et de quoi noter une parole entendue.">
+<meta name="theme-color" content="rgb(31, 58, 95)">
+<meta name="color-scheme" content="light dark">
+<title>Le cahier dans la poche</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="styles.css?v=710cbec11e">
+</head>
+<body>
+<header class="entete">
+  <div class="entete-ligne">
+    <button class="icone-bouton" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tiroir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="entete-titre" href="#/">Le cahier dans la poche</a>
+    <a class="pastille" id="pastille" href="#/departement" title="Mon département" hidden></a>
+  </div>
+  <div class="entete-recherche">
+    <svg class="loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input type="search" id="recherche" placeholder="Chercher une rubrique, une contribution…" aria-label="Chercher dans le cahier" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
+</header>
+<div class="voile" id="voile" hidden></div>
+<nav class="tiroir" id="tiroir" aria-label="Menu" hidden>
+  <p class="tiroir-titre">Le cahier dans la poche</p>
+  <a href="#/" data-route="accueil">Le cahier</a>
+  <a href="#/programme" data-route="programme">Le programme</a>
+  <a href="#/departement" data-route="departement">Mon département</a>
+  <a href="#/deposer" data-route="deposer">Déposer</a>
+  <a href="#/noter" data-route="noter">Noter</a>
+  <a href="https://www.npolony.fr/don" rel="noopener" target="_blank">Soutenir ↗</a>
+  <a href="#/a-propos" data-route="a-propos">À propos</a>
+  <div class="tiroir-pied" id="installer"></div>
+</nav>
+<main id="vue" class="vue" aria-live="polite">
+  <p class="chargement">Chargement du cahier…</p>
+</main>
+<section id="resultats" class="vue resultats" aria-live="polite" hidden></section>
+<nav class="barre-basse" aria-label="Navigation principale">
+  <a href="#/" data-route="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 8h5M9 12h5"/></svg><span>Cahier</span></a>
+  <a href="#/deposer" data-route="deposer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Déposer</span></a>
+  <a href="#/noter" data-route="noter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span>Noter</span></a>
+</nav>
+<noscript><p class="vue">Cette page a besoin de JavaScript pour afficher le cahier. Les synthèses restent lisibles dans donnees.json.</p></noscript>
+<script src="app.js?v=710cbec11e"></script>
+</body>
+</html>
