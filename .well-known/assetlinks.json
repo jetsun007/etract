@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.manietcie.etract",
+      "sha256_cert_fingerprints": [
+        "C1:D5:3E:80:95:0C:E5:28:92:1D:44:10:A6:E4:00:D0:51:A0:6A:A4:A2:98:28:D2:E3:96:B9:9F:A3:C6:6E:9B"
+      ]
+    }
+  }
+]
