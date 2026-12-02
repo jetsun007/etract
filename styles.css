@@ -149,6 +149,18 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; }
 .programme-element h3 a { text-decoration: none; }
 .points { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .points li { margin: 0.25rem 0; }
+/* le condensé : familles par fréquence, témoins, désaccords camp contre camp */
+.famille, .desaccord { padding: 0.7rem 0; margin: 0; border-bottom: 1px solid var(--trait); }
+.famille:last-child, .desaccord:last-child { border-bottom: 0; padding-bottom: 0; }
+.famille h3, .desaccord h3 { margin: 0; font-size: 1.05rem; }
+.famille .rang { color: var(--accent); margin-right: 0.35rem; }
+.temoin { margin: 0.35rem 0 0; font-size: 0.95rem; }
+.temoin a { font-weight: 600; white-space: nowrap; }
+.camps { display: grid; gap: 0.6rem; grid-template-columns: 1fr 1fr; margin-top: 0.5rem; }
+@media (max-width: 440px) { .camps { grid-template-columns: 1fr; } }
+.camp { background: var(--accent-doux); border-radius: var(--rayon); padding: 0.6rem 0.75rem; }
+.camp .position { margin: 0.2rem 0 0; font-weight: 600; }
+.camp .chiffre-camp { font-weight: 700; font-variant-numeric: tabular-nums; }
 .vide { margin: 0; }
 .extrait { display: block; font-weight: 400; color: var(--encre-douce); font-size: 0.95rem; margin-top: 0.25rem; }
 .extrait mark { background: transparent; color: var(--encre); font-weight: 700; }

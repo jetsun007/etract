@@ -84,6 +84,57 @@
     }
     return html + '</section>';
   }
+  // ---- le condensé : les propositions par fréquence et les désaccords (Outils/cahier_frequences.py), rubrique par rubrique
+  function pourcent(x) { return String(x).replace(".", ",") + "\u00a0%"; }
+  function temoinHtml(t) {
+    return '<p class="temoin"><a href="' + t.lien + '" rel="noopener" target="_blank">n° ' + t.numero + '</a> « ' + echapper(t.mesure) + ' »' +
+      (t.lieu ? ' <span class="meta" style="display:inline">· ' + echapper(nomCourt(t.lieu)) + '</span>' : '') +
+      (t.extrait ? '<span class="extrait">' + echapper(t.extrait) + '</span>' : '') + '</p>';
+  }
+  function familleHtml(f) {
+    return '<article class="famille"><h3><span class="rang">' + f.rang + '.</span>' + echapper(f.nom) + '</h3>' +
+      '<p class="meta">' + nombre(f.nombre) + ' contributions · ' + pourcent(f.part_des_propositions) + ' des propositions, ' + pourcent(f.part_des_contributions) + ' de la rubrique · ' +
+      nombre(f.soutiens) + ' soutiens · ' + f.departements_distincts + ' départements</p>' +
+      (f.temoins || []).map(temoinHtml).join("") + '</article>';
+  }
+  function campHtml(c, lettre) {
+    return '<div class="camp"><p class="meta" style="margin:0">Camp ' + lettre + ' · <span class="chiffre-camp">' + nombre(c.nombre) + '</span> contributions, ' + nombre(c.soutiens) + ' soutiens</p>' +
+      '<p class="position">' + echapper(c.position) + '</p>' + (c.temoin ? temoinHtml(c.temoin) : '') + '</div>';
+  }
+  function desaccordHtml(d) {
+    return '<article class="desaccord"><h3>' + echapper(d.sujet) + '</h3><div class="camps">' + campHtml(d.camp_a, "A") + campHtml(d.camp_b, "B") + '</div>' +
+      (d.note ? '<p class="meta">' + echapper(d.note) + '</p>' : '') + '</article>';
+  }
+  function blocCondense(r) {
+    var c = r.condense, html = '<section class="carte" id="condense"><h2 style="margin-top:0">Le condensé</h2>';
+    if (!c) return html + '<p class="sourdine vide">Les propositions par fréquence et les désaccords de cette rubrique sont en cours de calcul. <a href="#/condense">Voir le condensé</a></p></section>';
+    var k = c.compte;
+    html += '<p class="sourdine">' + nombre(k.contributions) + ' contributions lues : ' + nombre(k.avec_une_mesure) + ' proposent une mesure, ' + nombre(k.sans_mesure) + ' sont un constat sans mesure ; ' +
+      nombre(k.mesures_distinctes) + ' mesures distinctes rangées en ' + k.familles + ' familles, les ' + c.familles.length + ' premières ci-dessous. Calculé le ' + dateFr(c.quand) + '.' +
+      (c.petite ? ' Peu de contributions : les fréquences sont fragiles.' : '') + '</p>';
+    html += '<h3 class="groupe-titre" style="margin-top:0.4rem">Les propositions, par fréquence</h3>' + c.familles.map(familleHtml).join("");
+    if (c.desaccords.length) html += '<h3 class="groupe-titre">Les désaccords</h3>' + c.desaccords.map(desaccordHtml).join("");
+    if (c.note) html += '<p class="meta">' + echapper(c.note) + '</p>';
+    html += '<p class="sourdine petit" style="margin-bottom:0">Une contribution qui propose deux mesures compte dans deux familles ; les soutiens éclairent le classement, ils ne le font pas. ' + echapper(c.methode) + '</p></section>';
+    return html;
+  }
+  function afficherCondense() {
+    var faites = donnees.rubriques.filter(function (r) { return r.condense; });
+    var html = '<h1>Le condensé du cahier</h1>' +
+      '<p class="sourdine">Pour chaque rubrique, les mesures que proposent les contributions, rangées en familles par fréquence, et les désaccords camp contre camp. ' +
+      faites.length + ' rubriques sur ' + donnees.rubriques.length + ' sont calculées' + (faites.length < donnees.rubriques.length ? ', les autres sont en cours de calcul' : '') +
+      '. Toucher une rubrique ouvre son condensé entier, témoins liés au cahier.</p>';
+    html += donnees.rubriques.map(function (r) {
+      var c = r.condense;
+      var corps = c ? '<ol class="points" style="margin-top:0.3rem">' + c.familles.slice(0, 3).map(function (f) {
+            return '<li>' + echapper(f.nom) + ' <span class="meta" style="display:inline">· ' + nombre(f.nombre) + ' contributions, ' + pourcent(f.part_des_propositions) + '</span></li>'; }).join("") + '</ol>' +
+          '<p class="meta" style="margin:0">' + c.compte.familles + ' familles, ' + c.desaccords.length + ' désaccord' + (c.desaccords.length > 1 ? 's' : '') + ' · calculé le ' + dateFr(c.quand) + '</p>'
+        : '<p class="sourdine vide">En cours de calcul.</p>';
+      return '<section class="carte"><h2 style="margin:0 0 0.2rem;font-size:1.15rem"><a href="#/rubrique/' + r.slug + '">' + echapper(r.nom) + '</a></h2>' + corps + '</section>';
+    }).join("");
+    html += (faites.length ? '<p class="sourdine petit">' + echapper(faites[0].condense.methode) + '</p>' : '') + pied();
+    vue.innerHTML = html;
+  }
   function pied() {
     return '<footer class="pied">' +
       '<p>Source : le cahier de doléances, <a href="' + donnees.url_cahier + '" rel="noopener" target="_blank">npolony.fr</a>, relevé le ' + dateFr(donnees.date_donnees) + '.</p>' +
@@ -132,6 +183,8 @@
     indexSyntheses = donnees.rubriques.map(function (r) {
       boite.innerHTML = r.html;
       var texte = boite.textContent.replace(/\s+/g, " ");
+      if (r.condense) texte += " " + r.condense.familles.map(function (f) { return f.nom + " " + f.temoins.map(function (t) { return t.mesure; }).join(" "); }).join(" ") +
+        " " + r.condense.desaccords.map(function (d) { return d.sujet + " " + d.camp_a.position + " " + d.camp_b.position; }).join(" ");
       return { texte: texte, normalise: normaliser(texte) };
     });
     return indexSyntheses;
@@ -182,6 +235,24 @@
     html += '<h2 class="groupe-titre">Contributions · ' + nombre(total) + (total > MAX_RESULTATS ? ' (les ' + MAX_RESULTATS + ' premières)' : '') + '</h2>';
     html += trouvees.length ? '<ul class="liste-contributions carte">' + trouvees.map(function (c) { return ligneContribution(c, true); }).join("") + '</ul>'
       : '<p class="sourdine">Aucun titre de contribution ne contient ces mots. Les titres sont la première ligne de chaque dépôt ; le texte entier se lit sur npolony.fr.</p>';
+    var condenses = [];
+    donnees.rubriques.forEach(function (r) {
+      if (!r.condense) return;
+      r.condense.familles.forEach(function (f) {
+        var texte = normaliser(f.nom + " " + f.temoins.map(function (t) { return t.mesure; }).join(" "));
+        if (mots.every(function (m) { return texte.indexOf(m) >= 0; })) condenses.push({ r: r, f: f });
+      });
+      r.condense.desaccords.forEach(function (d) {
+        var texte = normaliser(d.sujet + " " + d.camp_a.position + " " + d.camp_b.position);
+        if (mots.every(function (m) { return texte.indexOf(m) >= 0; })) condenses.push({ r: r, d: d });
+      });
+    });
+    if (condenses.length) {
+      html += '<h2 class="groupe-titre">Condensé · ' + condenses.length + '</h2><ul class="liste-contributions carte">' + condenses.slice(0, 30).map(function (x) {
+        return '<li class="contribution"><a href="#/rubrique/' + x.r.slug + '">' + echapper(x.f ? x.f.nom : x.d.sujet) + '</a><div class="meta">' + echapper(x.r.nom) + ' · ' +
+          (x.f ? nombre(x.f.nombre) + ' contributions, ' + pourcent(x.f.part_des_propositions) + ' des propositions' : 'désaccord : ' + echapper(x.d.camp_a.position) + ' / ' + echapper(x.d.camp_b.position)) + '</div></li>';
+      }).join("") + '</ul>';
+    }
     if (donnees.programme) {
       var elements = donnees.programme.elements.filter(function (e) {
         var texte = normaliser([e.titre, e.titre_long || "", (e.points || []).join(" ")].join(" "));
@@ -278,9 +349,10 @@
     vue.innerHTML = '<p class="petit"><a class="retour" href="#/">← Le cahier</a></p>' +
       '<h1>' + echapper(r.nom) + '</h1>' +
       '<p class="sourdine">' + nombre(r.nombre) + ' contributions, ' + nombre(r.soutiens) + ' « je vis ça aussi ». ' +
-      '<a href="#chiffres" id="vers-chiffres">En chiffres ↓</a> · <a href="' + r.url_site + '" rel="noopener" target="_blank">Sur npolony.fr ↗</a></p>' +
+      '<a href="#condense" id="vers-condense">Condensé ↓</a> · <a href="#chiffres" id="vers-chiffres">En chiffres ↓</a> · <a href="' + r.url_site + '" rel="noopener" target="_blank">Sur npolony.fr ↗</a></p>' +
       sectionLocale +
       blocProgramme(r) +
+      blocCondense(r) +
       '<h2>Ce que dit le cahier</h2>' +
       '<div class="synthese">' + r.html + '</div>' +
       '<h2 id="chiffres">En chiffres</h2>' +
@@ -290,6 +362,7 @@
       pied();
     var lien = document.getElementById("vers-chiffres");
     lien.addEventListener("click", function (e) { e.preventDefault(); document.getElementById("chiffres").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    document.getElementById("vers-condense").addEventListener("click", function (e) { e.preventDefault(); document.getElementById("condense").scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
 
   // ---- mon département
@@ -439,6 +512,8 @@
       '<div class="carte"><p><strong>' + echapper(donnees.titre) + '</strong>, ' + echapper(donnees.accroche) + ' : met le cahier de doléances de npolony.fr dans la poche de celui qui va au-devant des gens : lire ce que dit le cahier sur un sujet, voir ce qui vient de son département, montrer où déposer, noter une parole entendue.</p>' +
       '<p>' + nombre(donnees.total) + ' contributions publiques relevées le ' + dateFr(donnees.date_donnees) + ', ' + donnees.rubriques.length + ' synthèses relues, ' + donnees.departements.length + ' départements. Chaque numéro cité renvoie à sa page publique.</p>' +
       (donnees.programme ? '<p>Le programme du mouvement (' + donnees.programme.livres_publies + ' livres publiés sur ' + donnees.programme.livres + ', ' + donnees.programme.propositions_publiees + ' propositions, relevés le ' + dateFr(donnees.programme.date_releve) + ') est rangé en face des rubriques du cahier, lien par lien.</p>' : '') +
+      (function () { var n = donnees.rubriques.filter(function (r) { return r.condense; }).length;
+        return n ? '<p>Le condensé, les propositions par fréquence et les désaccords de chaque rubrique, est calculé par programme depuis la mesure que propose chaque contribution ; ' + n + ' rubriques sur ' + donnees.rubriques.length + ' l’ont, les autres sont en cours de calcul.</p>' : ''; })() +
       '<p style="margin:0">Page construite le ' + dateFr(donnees.date_construction) + ' par un programme ; les chiffres et les graphiques sont comptés, pas écrits à la main.</p></div>' +
       '<div class="carte"><h3>Ce que la page ne fait pas</h3>' +
       '<p>Elle ne collecte rien : pas de mesure d’audience, pas de compte, rien chargé du réseau à part les liens vers npolony.fr. Les notes et le département choisi restent dans ce téléphone.</p>' +
@@ -461,6 +536,7 @@
     else if (chemin === "deposer") { route = "deposer"; afficherDeposer(); }
     else if (chemin === "noter") { route = "noter"; afficherNoter(parametres); }
     else if (chemin === "programme") { route = "programme"; afficherProgramme(); }
+    else if (chemin === "condense") { route = "condense"; afficherCondense(); }
     else if (chemin === "a-propos") { route = "a-propos"; afficherAPropos(); }
     else afficherAccueil();
     routeCourante = route;
@@ -470,7 +546,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=b7a45fc54f").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=69fc91d0bc").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
