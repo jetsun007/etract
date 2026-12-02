@@ -1,6 +1,6 @@
 {
-  "name": "Le cahier dans la poche",
-  "short_name": "ManiTract",
+  "name": "eTract — le cahier dans la poche",
+  "short_name": "eTract",
   "description": "Le cahier de doléances dans la poche : les synthèses par rubrique, où déposer, de quoi noter.",
   "lang": "fr",
   "start_url": "./index.html#/",

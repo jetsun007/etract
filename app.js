@@ -436,7 +436,7 @@
   // ---- à propos
   function afficherAPropos() {
     vue.innerHTML = '<h1>À propos</h1>' +
-      '<div class="carte"><p><strong>' + echapper(donnees.titre) + '</strong> met le cahier de doléances de npolony.fr dans la poche de celui qui va au-devant des gens : lire ce que dit le cahier sur un sujet, voir ce qui vient de son département, montrer où déposer, noter une parole entendue.</p>' +
+      '<div class="carte"><p><strong>' + echapper(donnees.titre) + '</strong>, ' + echapper(donnees.accroche) + ' : met le cahier de doléances de npolony.fr dans la poche de celui qui va au-devant des gens : lire ce que dit le cahier sur un sujet, voir ce qui vient de son département, montrer où déposer, noter une parole entendue.</p>' +
       '<p>' + nombre(donnees.total) + ' contributions publiques relevées le ' + dateFr(donnees.date_donnees) + ', ' + donnees.rubriques.length + ' synthèses relues, ' + donnees.departements.length + ' départements. Chaque numéro cité renvoie à sa page publique.</p>' +
       (donnees.programme ? '<p>Le programme du mouvement (' + donnees.programme.livres_publies + ' livres publiés sur ' + donnees.programme.livres + ', ' + donnees.programme.propositions_publiees + ' propositions, relevés le ' + dateFr(donnees.programme.date_releve) + ') est rangé en face des rubriques du cahier, lien par lien.</p>' : '') +
       '<p style="margin:0">Page construite le ' + dateFr(donnees.date_construction) + ' par un programme ; les chiffres et les graphiques sont comptés, pas écrits à la main.</p></div>' +
@@ -470,7 +470,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=710cbec11e").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=b7a45fc54f").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]

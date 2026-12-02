@@ -1,10 +1,10 @@
-# ManiTract — le cahier dans la poche
+# eTract — le cahier dans la poche
 
-Ce dépôt est la publication de la page ManiTract : le cahier de doléances de npolony.fr, lisible et installable sur
+Ce dépôt est la publication de la page eTract : le cahier de doléances de npolony.fr, lisible et installable sur
 un téléphone, avec le programme du mouvement en face de chaque rubrique.
 
 Tout ici est écrit par un programme (`construire.py`, dans le dossier de travail) : ne rien modifier à la main,
-la prochaine publication l'écraserait. Marque de cette publication : `710cbec11e`, le 01/12/2026.
+la prochaine publication l'écraserait. Marque de cette publication : `b7a45fc54f`, le 02/12/2026.
 
 La page ne collecte rien, ne porte ni logo ni couleur du mouvement, et rien n'est publié au nom de la campagne
 sans l'accord du comité. Outil de lecture et de terrain, construit par un bénévole à partir de contributions publiques.
