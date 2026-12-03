@@ -507,6 +507,165 @@
   }
 
   // ---- à propos
+  // ---- la carte des maires : un département à la fois, données publiques (parrainages 2017 et 2022, répertoire des élus),
+  //      calculées par ManiPhilo/parrainages ; aucun nom de personne, ni état du contact. Chargée à la demande.
+  var cartesChargees = {};
+  function afficherCarte(parametres) {
+    var cartes = donnees.cartes || [];
+    var entete = '<p class="petit"><a class="retour" href="#/">← Le cahier</a></p><h1>La carte des maires</h1>';
+    if (!cartes.length) {
+      vue.innerHTML = entete + '<p class="sourdine">Aucune carte n’a encore été calculée.</p>' + pied();
+      return;
+    }
+    var codeDep = parametres.get("dep") || "";
+    if (!codeDep && departement) {
+      var choisi = donnees.departements.filter(function (d) { return d.libelle === departement; })[0];
+      if (choisi && cartes.some(function (c) { return c.code === choisi.code; })) codeDep = choisi.code;
+    }
+    if (!cartes.some(function (c) { return c.code === codeDep; })) codeDep = cartes[0].code;
+    var options = cartes.map(function (c) { return '<option value="' + c.code + '"' + (c.code === codeDep ? ' selected' : '') + '>' + echapper(c.nom) + ' (' + c.code + ') · ' + c.communes + ' communes</option>'; }).join("");
+    vue.innerHTML = entete +
+      '<p class="sourdine">Quels maires ont déjà parrainé un candidat hors des grands partis en 2017 ou 2022, et lesquels sont encore en place : de quoi savoir à quelle porte frapper pour les parrainages. ' +
+      'Parrainages du Conseil constitutionnel croisés avec les maires élus en mars 2026 (Répertoire national des élus). Aucun nom de personne : l’année et le candidat parrainé suffisent au repérage.</p>' +
+      '<label for="carte-dep">Département</label><select id="carte-dep" class="champ">' + options + '</select>' +
+      '<div id="carte-maires"><p class="chargement">Chargement de la carte…</p></div>' + pied();
+    document.getElementById("carte-dep").addEventListener("change", function () { location.hash = "#/carte?dep=" + encodeURIComponent(this.value); });
+    var entree = cartes.filter(function (c) { return c.code === codeDep; })[0];
+    var conteneur = document.getElementById("carte-maires");
+    var promesse = cartesChargees[entree.code] ? Promise.resolve(cartesChargees[entree.code])
+      : fetch(entree.fichier).then(function (r) { if (!r.ok) throw new Error("réponse " + r.status); return r.json(); }).then(function (c) { cartesChargees[entree.code] = c; return c; });
+    promesse.then(function (carte) {
+      if (document.getElementById("carte-maires") === conteneur) rendreCarteMaires(carte, conteneur);
+    }).catch(function (erreur) {
+      conteneur.innerHTML = '<p class="sourdine">La carte n’a pas pu être chargée (' + echapper(erreur.message) + '). Hors ligne, seules les cartes déjà ouvertes une fois sont disponibles.</p>';
+    });
+  }
+  function rendreCarteMaires(carte, conteneur) {
+    var D = carte.communes, W = carte.largeur, H = carte.hauteur, CAT = {}, COULEUR = {};
+    carte.categories.forEach(function (c) { CAT[c[0]] = c[1] + " : " + c[2]; COULEUR[c[0]] = c[3]; });
+    var normalises = D.map(function (d) { return normaliser(d[0]); });
+    var chemins = D.map(function (d, i) { return '<path d="' + d[4] + '" fill="' + COULEUR[d[1]] + '" data-i="' + i + '"/>'; }).join("");
+    var legende = carte.categories.map(function (c) {
+      return '<li><span class="pastille-carte" style="background:' + c[3] + '"></span><div><strong>' + echapper(c[1]) + '</strong> · ' + nombre(carte.effectifs[c[0]] || 0) + ' commune' + ((carte.effectifs[c[0]] || 0) > 1 ? 's' : '') + '<br>' + echapper(c[2]) + '</div></li>';
+    }).join("");
+    var sources = Object.keys(carte.telechargements || {}).sort().map(function (n) { return n.split(".")[0] + " le " + dateFr(carte.telechargements[n].le); }).join(", ");
+    conteneur.innerHTML =
+      '<div class="carte-maires"><svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-label="Carte des communes, ' + echapper(carte.nom) + '">' +
+      '<g class="communes">' + chemins + '</g><g class="etiquettes"></g></svg>' +
+      '<div class="outils-carte"><button type="button" data-z="in" aria-label="Zoom avant">+</button><button type="button" data-z="out" aria-label="Zoom arrière">−</button><button type="button" data-z="tout" aria-label="Vue entière">⌂</button></div></div>' +
+      '<p class="sourdine petit">Pincer ou molette : zoom. Glisser : déplacer. Toucher une commune : sa fiche.</p>' +
+      '<input type="search" class="champ" id="carte-q" placeholder="Chercher une commune…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chercher une commune">' +
+      '<ul class="resultats-carte carte" id="carte-res" hidden></ul>' +
+      '<div class="carte fiche-carte" id="carte-fiche"><p class="sourdine" style="margin:0">Touchez une commune, ou cherchez-la : sa fiche s’affiche ici.</p></div>' +
+      '<div class="carte"><h2 style="margin-top:0">Légende · ' + echapper(carte.nom) + '</h2><ul class="legende-carte">' + legende + '</ul>' +
+      '<p class="sourdine petit">Les cercles sont un classement de la machine. Tableau calculé le ' + dateFr(carte.date_cibles) + ', carte du ' + dateFr(carte.date_carte) + ', ' + D.length + ' communes.' + (sources ? ' Téléchargements : ' + echapper(sources) + '.' : '') +
+      ' Données : conseil-constitutionnel.fr (parrainages 2017 et 2022), data.gouv.fr (Répertoire national des élus), geo.api.gouv.fr (contours et population).</p></div>';
+    var bloc = conteneur.querySelector(".carte-maires"), svg = bloc.querySelector("svg"), gc = svg.querySelector(".communes"), gl = svg.querySelector(".etiquettes");
+    var fiche = document.getElementById("carte-fiche"), q = document.getElementById("carte-q"), res = document.getElementById("carte-res");
+    var vb = { x: 0, y: 0, w: W, h: H }, sel = -1, hits = [], pointeurs = {}, pince = null, drag = null;
+    var RANG = { A: 0, B: 1, H: 2, N: 3 }, SERRE = { A: 0, B: 0, H: 0.45, N: 0.95 };
+    var ORDRE = D.map(function (d, i) { return i; }).sort(function (a, b) { return (RANG[D[a][1]] - RANG[D[b][1]]) || ((D[b][2] || 0) - (D[a][2] || 0)); });
+    function geo() { var r = svg.getBoundingClientRect(), s = Math.min(r.width / vb.w, r.height / vb.h); return { s: s, ox: r.left + (r.width - vb.w * s) / 2, oy: r.top + (r.height - vb.h * s) / 2 }; }
+    function clamp() { var m = Math.min(vb.w, vb.h) / 2; vb.x = Math.max(-m, Math.min(W - vb.w + m, vb.x)); vb.y = Math.max(-m, Math.min(H - vb.h + m, vb.y)); }
+    var enAttente = false;
+    function appl() { svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h); if (!enAttente) { enAttente = true; requestAnimationFrame(function () { enAttente = false; etiquettes(); }); } }
+    function etiquettes() {
+      // les noms s'écrivent sans se chevaucher : couleurs chaudes d'abord, puis les plus peuplées ; les grises seulement quand le nom tient
+      var s = geo().s, px = 12, fs = px / s, th = px + 3, pose = [], out = [];
+      var ordre = sel >= 0 ? [sel].concat(ORDRE) : ORDRE;
+      for (var k = 0; k < ordre.length; k++) {
+        var i = ordre[k], d = D[i];
+        if (d[5] < vb.x - 20 || d[5] > vb.x + vb.w + 20 || d[6] < vb.y || d[6] > vb.y + vb.h) continue;
+        var tw = d[0].length * px * 0.58 + 4;
+        if (i !== sel && d[7] * s < tw * SERRE[d[1]]) continue;
+        var x0 = (d[5] - vb.x) * s - tw / 2, y0 = (d[6] - vb.y) * s - th / 2, x1 = x0 + tw, y1 = y0 + th, ok = true;
+        for (var j = 0; j < pose.length; j++) { var p = pose[j]; if (x0 < p[2] && x1 > p[0] && y0 < p[3] && y1 > p[1]) { ok = false; break; } }
+        if (!ok) continue;
+        pose.push([x0, y0, x1, y1]);
+        out.push('<text x="' + d[5] + '" y="' + d[6] + '" font-size="' + fs.toFixed(2) + '" class="g' + d[1] + (i === sel ? ' sel' : '') + '">' + echapper(d[0]) + '</text>');
+      }
+      gl.innerHTML = out.join("");
+    }
+    function zoomAt(ux, uy, f) { var nw = Math.max(W / 60, Math.min(W * 1.4, vb.w * f)); f = nw / vb.w; vb.x = ux - (ux - vb.x) * f; vb.y = uy - (uy - vb.y) * f; vb.w = nw; vb.h *= f; clamp(); appl(); }
+    function zoomCentre(f) { zoomAt(vb.x + vb.w / 2, vb.y + vb.h / 2, f); }
+    function tout() { vb = { x: 0, y: 0, w: W, h: H }; appl(); }
+    function point(e) { var g = geo(); return { x: vb.x + (e.clientX - g.ox) / g.s, y: vb.y + (e.clientY - g.oy) / g.s }; }
+    function texteFiche(i) {
+      var d = D[i], html = '<p><strong>' + echapper(d[0]) + '</strong>' + (d[2] ? ' · ' + nombre(d[2]) + ' hab.' : '') + '</p><p>' + echapper(CAT[d[1]]) + '</p>';
+      if (d[3]) html += '<p class="meta">' + d[3].split(" | ").map(echapper).join("<br>") + '</p>';
+      return html;
+    }
+    function choisir(i, centrer) {
+      if (sel >= 0) { var o = gc.querySelector('[data-i="' + sel + '"]'); if (o) o.classList.remove("sel"); }
+      sel = i;
+      var p = gc.querySelector('[data-i="' + i + '"]'); p.classList.add("sel"); gc.appendChild(p);
+      fiche.innerHTML = texteFiche(i);
+      if (centrer) { var d = D[i], bw = d[10] - d[8], bh = d[11] - d[9], w = Math.max(bw * 3, bh * 3 * W / H, W / 10); vb.w = w; vb.h = w * H / W; vb.x = (d[8] + d[10]) / 2 - vb.w / 2; vb.y = (d[9] + d[11]) / 2 - vb.h / 2; clamp(); appl(); }
+      else etiquettes();
+    }
+    svg.addEventListener("wheel", function (e) { e.preventDefault(); var p = point(e); zoomAt(p.x, p.y, e.deltaY < 0 ? 0.8 : 1.25); }, { passive: false });
+    svg.addEventListener("dblclick", function (e) { e.preventDefault(); var p = point(e); zoomAt(p.x, p.y, 0.5); });
+    svg.addEventListener("pointerdown", function (e) {
+      pointeurs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      svg.setPointerCapture(e.pointerId);
+      var ids = Object.keys(pointeurs);
+      if (ids.length === 2) {   // deux doigts : un pincement remplace le glisser
+        var a = pointeurs[ids[0]], b = pointeurs[ids[1]];
+        pince = { d: Math.hypot(a.x - b.x, a.y - b.y), w: vb.w, h: vb.h, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, vx: vb.x, vy: vb.y, s: geo().s };
+        drag = null;
+      } else if (ids.length === 1 && e.button === 0) {
+        drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y, s: geo().s, moved: false, t: e.target };
+      }
+    });
+    svg.addEventListener("pointermove", function (e) {
+      if (!pointeurs[e.pointerId]) return;
+      pointeurs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pointeurs);
+      if (pince && ids.length >= 2) {
+        var a = pointeurs[ids[0]], b = pointeurs[ids[1]], dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        var f = Math.max(W / 60, Math.min(W * 1.4, pince.w * pince.d / dist)) / pince.w;
+        var ux = pince.vx + (pince.cx - geo().ox) / pince.s, uy = pince.vy + (pince.cy - geo().oy) / pince.s;
+        vb.w = pince.w * f; vb.h = pince.h * f; vb.x = ux - (ux - pince.vx) * f; vb.y = uy - (uy - pince.vy) * f;
+        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        vb.x -= (mx - pince.cx) / pince.s * f; vb.y -= (my - pince.cy) / pince.s * f;
+        clamp(); appl(); return;
+      }
+      if (drag) {
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; svg.classList.add("drag"); }
+        if (drag.moved) { vb.x = drag.vx - dx / drag.s; vb.y = drag.vy - dy / drag.s; clamp(); appl(); }
+      }
+    });
+    function finPointeur(e) {
+      delete pointeurs[e.pointerId];
+      if (Object.keys(pointeurs).length < 2) pince = null;
+      var t = drag && drag.t, moved = drag && drag.moved;
+      drag = null; svg.classList.remove("drag");
+      if (e.type === "pointerup" && !moved && t && t.tagName === "path" && t.dataset.i !== undefined) choisir(+t.dataset.i, false);
+    }
+    svg.addEventListener("pointerup", finPointeur);
+    svg.addEventListener("pointercancel", finPointeur);
+    bloc.querySelectorAll(".outils-carte button").forEach(function (b) {
+      b.addEventListener("click", function () { var z = b.getAttribute("data-z"); if (z === "in") zoomCentre(0.8); else if (z === "out") zoomCentre(1.25); else tout(); });
+    });
+    function chercher() {
+      var v = normaliser(q.value).trim();
+      hits.forEach(function (i) { var p = gc.querySelector('[data-i="' + i + '"]'); if (p) p.classList.remove("hit"); });
+      hits = [];
+      if (v.length < 2) { res.hidden = true; res.innerHTML = ""; return; }
+      for (var i = 0; i < D.length; i++) if (normalises[i].indexOf(v) >= 0) hits.push(i);
+      hits.sort(function (a, b) { return (normalises[a].indexOf(v) - normalises[b].indexOf(v)) || D[a][0].localeCompare(D[b][0], "fr"); });
+      hits.forEach(function (i) { gc.querySelector('[data-i="' + i + '"]').classList.add("hit"); });
+      res.hidden = false;
+      res.innerHTML = hits.slice(0, 8).map(function (i, k) { return '<li data-i="' + i + '"' + (k === 0 ? ' class="k"' : '') + '>' + echapper(D[i][0]) + (D[i][2] ? '&nbsp;<span class="meta">· ' + nombre(D[i][2]) + ' hab.</span>' : '') + '</li>'; }).join("") +
+        (hits.length > 8 ? '<li class="meta">… ' + (hits.length - 8) + ' autres</li>' : '') + (hits.length ? '' : '<li class="meta">Aucune commune de ce nom.</li>');
+    }
+    q.addEventListener("input", chercher);
+    q.addEventListener("keydown", function (e) { if (e.key === "Enter" && hits.length) { choisir(hits[0], true); q.blur(); } else if (e.key === "Escape") { q.value = ""; chercher(); q.blur(); } });
+    res.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li && li.dataset.i !== undefined) { choisir(+li.dataset.i, true); document.getElementById("carte-maires").scrollIntoView({ behavior: "smooth", block: "start" }); } });
+    window.addEventListener("resize", etiquettes);
+    etiquettes();
+  }
   function afficherAPropos() {
     vue.innerHTML = '<h1>À propos</h1>' +
       '<div class="carte"><p><strong>' + echapper(donnees.titre) + '</strong>, ' + echapper(donnees.accroche) + ' : met le cahier de doléances de npolony.fr dans la poche de celui qui va au-devant des gens : lire ce que dit le cahier sur un sujet, voir ce qui vient de son département, montrer où déposer, noter une parole entendue.</p>' +
@@ -514,6 +673,7 @@
       (donnees.programme ? '<p>Le programme du mouvement (' + donnees.programme.livres_publies + ' livres publiés sur ' + donnees.programme.livres + ', ' + donnees.programme.propositions_publiees + ' propositions, relevés le ' + dateFr(donnees.programme.date_releve) + ') est rangé en face des rubriques du cahier, lien par lien.</p>' : '') +
       (function () { var n = donnees.rubriques.filter(function (r) { return r.condense; }).length;
         return n ? '<p>Le condensé, les propositions par fréquence et les désaccords de chaque rubrique, est calculé par programme depuis la mesure que propose chaque contribution ; ' + n + ' rubriques sur ' + donnees.rubriques.length + ' l’ont, les autres sont en cours de calcul.</p>' : ''; })() +
+      ((donnees.cartes || []).length ? '<p>La carte des maires (' + donnees.cartes.map(function (c) { return c.nom; }).join(", ") + ') croise les parrainages 2017 et 2022 du Conseil constitutionnel avec le répertoire public des élus ; elle ne nomme personne, ni maire ni parrain, et ne dit rien du travail du comité.</p>' : '') +
       '<p style="margin:0">Page construite le ' + dateFr(donnees.date_construction) + ' par un programme ; les chiffres et les graphiques sont comptés, pas écrits à la main.</p></div>' +
       '<div class="carte"><h3>Ce que la page ne fait pas</h3>' +
       '<p>Elle ne collecte rien : pas de mesure d’audience, pas de compte, rien chargé du réseau à part les liens vers npolony.fr. Les notes et le département choisi restent dans ce téléphone.</p>' +
@@ -537,6 +697,7 @@
     else if (chemin === "noter") { route = "noter"; afficherNoter(parametres); }
     else if (chemin === "programme") { route = "programme"; afficherProgramme(); }
     else if (chemin === "condense") { route = "condense"; afficherCondense(); }
+    else if (chemin === "carte") { route = "carte"; afficherCarte(parametres); }
     else if (chemin === "a-propos") { route = "a-propos"; afficherAPropos(); }
     else afficherAccueil();
     routeCourante = route;
@@ -546,7 +707,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=7b66b55c31").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=3d3e1b19bd").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
