@@ -1,10 +1,15 @@
 // ManiTract — garde tout le site en cache pour lire hors ligne. La version change à chaque construction qui change un fichier.
-var CACHE = "manitract-468af3c1ffd1";
+var CACHE = "manitract-6bc6a5fcc09f";
 var FICHIERS = [
   "./",
   "app.js",
   "confidentialite.html",
   "donnees.json",
+  "graphes/2019-et-2026-bilan.svg",
+  "graphes/2019-et-2026-democratie.svg",
+  "graphes/2019-et-2026-ecologie.svg",
+  "graphes/2019-et-2026-fiscalite.svg",
+  "graphes/2019-et-2026-organisation-etat.svg",
   "icone-144.png",
   "icone-192.png",
   "icone-48.png",

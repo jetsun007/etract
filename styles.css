@@ -216,6 +216,11 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; }
 .graphique a:hover rect.barre, .graphique a:focus rect.barre { fill: var(--lien); }
 .graphique a:hover text, .graphique a:focus text { fill: var(--lien); }
 .figure figcaption { font-size: 0.95rem; color: var(--encre-douce); margin-top: 0.6rem; }
+.figure.graphe { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.75rem 0; }
+.figure.graphe img { display: block; min-width: 900px; width: 100%; max-width: none; height: auto; background: #fff; border-radius: 6px; }
+.figure.graphe figcaption { position: sticky; left: 0; }
+.page-longue h2 { font-size: 1.15rem; margin-top: 1.4rem; }
+.page-longue h3 { font-size: 1rem; margin-top: 1rem; }
 details.repli > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; min-height: 44px; display: flex; align-items: center; list-style: none; }
 details.repli > summary::-webkit-details-marker { display: none; }
 details.repli > summary::before { content: "▸"; display: inline-block; width: 1.2rem; color: var(--encre-douce); transition: transform 0.15s; }

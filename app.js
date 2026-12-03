@@ -487,9 +487,29 @@
   }
 
   // ---- le programme
+  // ---- 2019 et 2026 : la page de ManiPhilo/programmes, convertie au build, ses graphiques sous graphes/
+  function renvoi20192026() {
+    var p = donnees.programmes_2019_2026;
+    if (!p) { return ""; }
+    return '<div class="carte"><p><a href="#/2019-et-2026"><strong>2019 et 2026</strong></a> : ce qui revient, ce qui a disparu, ce qui est nouveau entre le Grand Débat de 2019 et le cahier de 2026, quatre thèmes, et ce que L’Avenir en commun en dit' +
+      (p.quand ? ' (calculé le ' + dateFr(p.quand) + ')' : "") + '.</p></div>';
+  }
+  function afficher20192026() {
+    var p = donnees.programmes_2019_2026;
+    if (!p) {
+      vue.innerHTML = '<h1>2019 et 2026</h1><p class="sourdine">Cette page n’était pas calculée lors de cette construction.</p>' + pied();
+      return;
+    }
+    vue.innerHTML = '<h1>' + echapper(p.titre) + '</h1>' +
+      '<div class="carte synthese page-longue">' + p.html + '</div>' +
+      '<p class="sourdine petit">Page calculée' + (p.quand ? ' le ' + dateFr(p.quand) : "") + ' par programme et relue ; les graphiques se font défiler, ou s’ouvrent d’un doigt pour être pincés. Les familles de 2019 et de 2026 sont des pourcentages dans deux corpus différents : échelles séparées.</p>' +
+      pied();
+    window.scrollTo(0, 0);
+  }
+
   function afficherProgramme() {
     if (!donnees.programme) {
-      vue.innerHTML = '<h1>Le programme</h1><p class="sourdine">Le programme n’a pas été relevé lors de cette construction.</p>' + pied();
+      vue.innerHTML = '<h1>Le programme</h1><p class="sourdine">Le programme n’a pas été relevé lors de cette construction.</p>' + renvoi20192026() + pied();
       return;
     }
     var p = donnees.programme;
@@ -499,6 +519,7 @@
       '<p class="sourdine">Le projet « Nous sommes la France » s’écrit livre par livre sur <a href="' + p.url + '" rel="noopener" target="_blank">npolony.fr</a> : ' +
       p.livres_publies + ' livres publiés sur ' + p.livres + ', ' + p.propositions_publiees + ' propositions, relevés le ' + dateFr(p.date_releve) + '. ' +
       'Chaque élément est rangé en face des rubriques du cahier dont il parle ; toucher une rubrique ouvre le cahier.</p>' +
+      renvoi20192026() +
       '<h2 class="groupe-titre">Les livres · ' + livres.length + '</h2><div class="carte">' + livres.map(function (e) { return elementProgramme(e, true); }).join("") + '</div>' +
       '<h2 class="groupe-titre">Les propositions · ' + propositions.length + '</h2><div class="carte">' + propositions.map(function (e) { return elementProgramme(e, true); }).join("") + '</div>' +
       '<p class="sourdine petit">Le rapprochement est calculé : par la doléance que la page cite quand il y en a une, sinon par le nom du livre ou le vocabulaire commun avec le cahier.</p>' +
@@ -673,6 +694,7 @@
       (donnees.programme ? '<p>Le programme du mouvement (' + donnees.programme.livres_publies + ' livres publiés sur ' + donnees.programme.livres + ', ' + donnees.programme.propositions_publiees + ' propositions, relevés le ' + dateFr(donnees.programme.date_releve) + ') est rangé en face des rubriques du cahier, lien par lien.</p>' : '') +
       (function () { var n = donnees.rubriques.filter(function (r) { return r.condense; }).length;
         return n ? '<p>Le condensé, les propositions par fréquence et les désaccords de chaque rubrique, est calculé par programme depuis la mesure que propose chaque contribution ; ' + n + ' rubriques sur ' + donnees.rubriques.length + ' l’ont, les autres sont en cours de calcul.</p>' : ''; })() +
+      (donnees.programmes_2019_2026 ? '<p>« 2019 et 2026 » compare le Grand Débat national de 2019 (contributions publiques, data.gouv.fr) et le cahier de 2026 à la même grille, quatre thèmes, et pose en face les titres du sommaire de L’Avenir en commun ; la page est la même que celle du dossier, lue au moment de la construction.</p>' : "") +
       ((donnees.cartes || []).length ? '<p>La carte des maires (' + donnees.cartes.map(function (c) { return c.nom; }).join(", ") + ') croise les parrainages 2017 et 2022 du Conseil constitutionnel avec le répertoire public des élus ; elle ne nomme personne, ni maire ni parrain, et ne dit rien du travail du comité.</p>' : '') +
       '<p style="margin:0">Page construite le ' + dateFr(donnees.date_construction) + ' par un programme ; les chiffres et les graphiques sont comptés, pas écrits à la main.</p></div>' +
       '<div class="carte"><h3>Ce que la page ne fait pas</h3>' +
@@ -696,6 +718,7 @@
     else if (chemin === "deposer") { route = "deposer"; afficherDeposer(); }
     else if (chemin === "noter") { route = "noter"; afficherNoter(parametres); }
     else if (chemin === "programme") { route = "programme"; afficherProgramme(); }
+    else if (chemin === "2019-et-2026") { route = "2019-et-2026"; afficher20192026(); }
     else if (chemin === "condense") { route = "condense"; afficherCondense(); }
     else if (chemin === "carte") { route = "carte"; afficherCarte(parametres); }
     else if (chemin === "a-propos") { route = "a-propos"; afficherAPropos(); }
@@ -707,7 +730,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=7cfcdd8cb4").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=c07c3f7cd3").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
