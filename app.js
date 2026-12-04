@@ -730,7 +730,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=c07c3f7cd3").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=89274abcc7").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
