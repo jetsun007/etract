@@ -494,17 +494,41 @@
     return '<div class="carte"><p><a href="#/2019-et-2026"><strong>2019 et 2026</strong></a> : ce qui revient, ce qui a disparu, ce qui est nouveau entre le Grand Débat de 2019 et le cahier de 2026, quatre thèmes, et ce que L’Avenir en commun en dit' +
       (p.quand ? ' (calculé le ' + dateFr(p.quand) + ')' : "") + '.</p></div>';
   }
-  function afficher20192026() {
-    var p = donnees.programmes_2019_2026;
-    if (!p) {
+  // Un sélecteur : la page nationale, ou celle d'un département (pages-2019-2026/<code>.json, chargée à la demande et gardée
+  // hors ligne une fois ouverte). Sans choix dans l'adresse, le département choisi sur le téléphone s'il a sa page.
+  var pages20192026Chargees = {};
+  function afficher20192026(parametres) {
+    var p = donnees.programmes_2019_2026, deps = donnees.programmes_2019_2026_departements || [];
+    if (!p && !deps.length) {
       vue.innerHTML = '<h1>2019 et 2026</h1><p class="sourdine">Cette page n’était pas calculée lors de cette construction.</p>' + pied();
       return;
     }
-    vue.innerHTML = '<h1>' + echapper(p.titre) + '</h1>' +
-      '<div class="carte synthese page-longue">' + p.html + '</div>' +
-      '<p class="sourdine petit">Page calculée' + (p.quand ? ' le ' + dateFr(p.quand) : "") + ' par programme et relue ; les graphiques se font défiler, ou s’ouvrent d’un doigt pour être pincés. Les familles de 2019 et de 2026 sont des pourcentages dans deux corpus différents : échelles séparées.</p>' +
-      pied();
-    window.scrollTo(0, 0);
+    var codeDep = (parametres && parametres.get("dep")) || "";
+    if (!codeDep && departement) {
+      var choisi = donnees.departements.filter(function (d) { return d.libelle === departement; })[0];
+      if (choisi && deps.some(function (d) { return d.code === choisi.code; })) codeDep = choisi.code;
+    }
+    if (codeDep !== "france" && !deps.some(function (d) { return d.code === codeDep; })) codeDep = p ? "france" : deps[0].code;
+    var options = (p ? '<option value="france"' + (codeDep === "france" ? ' selected' : '') + '>France (page nationale)</option>' : "") +
+      deps.map(function (d) { return '<option value="' + d.code + '"' + (d.code === codeDep ? ' selected' : '') + '>' + echapper(d.nom) + ' (' + d.code + ')</option>'; }).join("");
+    var note = '<p class="sourdine petit">Page calculée%QUAND% par programme%RELUE% ; les graphiques se font défiler, ou s’ouvrent d’un doigt pour être pincés. Les familles de 2019 et de 2026 sont des pourcentages dans deux corpus différents : échelles séparées.' +
+      (deps.length ? ' ' + deps.length + (deps.length > 1 ? ' départements ont leur' : ' département a sa') + ' page à cette construction ; les autres arrivent au fil des nuits de calcul.' : '') + '</p>';
+    vue.innerHTML = (deps.length ? '<label for="page-2019-dep">Département</label><select id="page-2019-dep" class="champ">' + options + '</select>' : '') +
+      '<div id="page-2019"><p class="chargement">Chargement de la page…</p></div>' + pied();
+    if (deps.length) document.getElementById("page-2019-dep").addEventListener("change", function () { location.hash = "#/2019-et-2026?dep=" + encodeURIComponent(this.value); });
+    var conteneur = document.getElementById("page-2019");
+    function montrer(page) {
+      if (document.getElementById("page-2019") !== conteneur) return;
+      conteneur.innerHTML = '<h1>' + echapper(page.titre) + '</h1>' +
+        '<div class="carte synthese page-longue">' + page.html + '</div>' + note.replace("%QUAND%", page.quand ? ' le ' + dateFr(page.quand) : "").replace("%RELUE%", page === p ? " et relue" : "");
+    }
+    if (codeDep === "france") { montrer(p); return; }
+    var entree = deps.filter(function (d) { return d.code === codeDep; })[0];
+    var promesse = pages20192026Chargees[entree.code] ? Promise.resolve(pages20192026Chargees[entree.code])
+      : fetch(entree.fichier).then(function (r) { if (!r.ok) throw new Error("réponse " + r.status); return r.json(); }).then(function (x) { pages20192026Chargees[entree.code] = x; return x; });
+    promesse.then(montrer).catch(function (erreur) {
+      conteneur.innerHTML = '<p class="sourdine">La page n’a pas pu être chargée (' + echapper(erreur.message) + '). Hors ligne, seules les pages déjà ouvertes une fois sont disponibles.</p>';
+    });
   }
 
   function afficherProgramme() {
@@ -694,7 +718,7 @@
       (donnees.programme ? '<p>Le programme du mouvement (' + donnees.programme.livres_publies + ' livres publiés sur ' + donnees.programme.livres + ', ' + donnees.programme.propositions_publiees + ' propositions, relevés le ' + dateFr(donnees.programme.date_releve) + ') est rangé en face des rubriques du cahier, lien par lien.</p>' : '') +
       (function () { var n = donnees.rubriques.filter(function (r) { return r.condense; }).length;
         return n ? '<p>Le condensé, les propositions par fréquence et les désaccords de chaque rubrique, est calculé par programme depuis la mesure que propose chaque contribution ; ' + n + ' rubriques sur ' + donnees.rubriques.length + ' l’ont, les autres sont en cours de calcul.</p>' : ''; })() +
-      (donnees.programmes_2019_2026 ? '<p>« 2019 et 2026 » compare le Grand Débat national de 2019 (contributions publiques, data.gouv.fr) et le cahier de 2026 à la même grille, quatre thèmes, et pose en face les titres du sommaire de L’Avenir en commun ; la page est la même que celle du dossier, lue au moment de la construction.</p>' : "") +
+      (donnees.programmes_2019_2026 ? '<p>« 2019 et 2026 » compare le Grand Débat national de 2019 (contributions publiques, data.gouv.fr) et le cahier de 2026 à la même grille, quatre thèmes, et pose en face les titres du sommaire de L’Avenir en commun ; la page est la même que celle du dossier, lue au moment de la construction' + ((donnees.programmes_2019_2026_departements || []).length ? ', et la même comparaison se lit département par département, côté 2019 les seules contributions du département (' + donnees.programmes_2019_2026_departements.map(function (d) { return d.nom; }).join(", ") + ')' : '') + '.</p>' : "") +
       ((donnees.cartes || []).length ? '<p>La carte des maires (' + donnees.cartes.map(function (c) { return c.nom; }).join(", ") + ') croise les parrainages 2017 et 2022 du Conseil constitutionnel avec le répertoire public des élus ; elle ne nomme personne, ni maire ni parrain, et ne dit rien du travail du comité.</p>' : '') +
       '<p style="margin:0">Page construite le ' + dateFr(donnees.date_construction) + ' par un programme ; les chiffres et les graphiques sont comptés, pas écrits à la main.</p></div>' +
       '<div class="carte"><h3>Ce que la page ne fait pas</h3>' +
@@ -718,7 +742,7 @@
     else if (chemin === "deposer") { route = "deposer"; afficherDeposer(); }
     else if (chemin === "noter") { route = "noter"; afficherNoter(parametres); }
     else if (chemin === "programme") { route = "programme"; afficherProgramme(); }
-    else if (chemin === "2019-et-2026") { route = "2019-et-2026"; afficher20192026(); }
+    else if (chemin === "2019-et-2026") { route = "2019-et-2026"; afficher20192026(parametres); }
     else if (chemin === "condense") { route = "condense"; afficherCondense(); }
     else if (chemin === "carte") { route = "carte"; afficherCarte(parametres); }
     else if (chemin === "a-propos") { route = "a-propos"; afficherAPropos(); }
@@ -730,7 +754,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=89274abcc7").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=9834776492").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]

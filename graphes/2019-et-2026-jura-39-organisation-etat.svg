@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="774" viewBox="0 0 1500 774" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1500" height="100%" fill="#ffffff"/>
+<text x="24" y="28" font-size="20" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal" dominant-baseline="middle">L'organisation de l'État et des services publics : 2019 face à 2026</text>
+<text x="24" y="54" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Grand Débat 2019, 414 contributions lues (Jura (39)), les dix familles les plus fréquentes · cahier de doléances 2026, rubriques Institutions, Ruralité</text>
+<circle cx="30" cy="80" r="5.5" fill="#257de0"/>
+<text x="42" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">revient</text>
+<circle cx="125" cy="80" r="5.5" fill="#00b894"/>
+<text x="137" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">sujet proche</text>
+<circle cx="255" cy="80" r="5.5" fill="#f47230"/>
+<text x="267" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">disparue des dix premières</text>
+<circle cx="483" cy="80" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<text x="495" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">nouvelle en 2026</text>
+<text x="590" y="104" font-size="14" fill="#666666" text-anchor="middle" font-weight="bold" font-style="normal" dominant-baseline="middle">2019</text>
+<text x="850" y="104" font-size="14" fill="#666666" text-anchor="middle" font-weight="bold" font-style="normal" dominant-baseline="middle">2026</text>
+<line x1="590" y1="118" x2="590" y2="403.0" stroke="#d9d9d9"/>
+<line x1="850" y1="118" x2="850" y2="703.0" stroke="#d9d9d9"/>
+<path d="M590,193.0 C720.0,193.0 720.0,193.0 850,193.0" fill="none" stroke="#00b894" stroke-width="2" stroke-opacity="0.85" stroke-dasharray="7 5"/>
+<path d="M590,253.0 C720.0,253.0 720.0,193.0 850,193.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,283.0 C720.0,283.0 720.0,223.0 850,223.0" fill="none" stroke="#00b894" stroke-width="2" stroke-opacity="0.85" stroke-dasharray="7 5"/>
+<path d="M590,343.0 C720.0,343.0 720.0,493.0 850,493.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<rect x="462" y="128.0" width="84.0" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="133.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">1. Des services publics de proximité : garder et rouvrir les guich…</text>
+<text x="584" y="133.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">24,7 %</text>
+<circle cx="590" cy="133.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="133.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="158.0" width="77.9" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="163.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">2. Simplifier les démarches, les formulaires, les règles : moins d…</text>
+<text x="584" y="163.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">22,9 %</text>
+<circle cx="590" cy="163.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="163.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="188.0" width="42.5" height="10" rx="2" fill="#00b894" fill-opacity="0.35"/>
+<text x="450" y="193.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3. Décentraliser : donner les compétences, les moyens et l'autonom…</text>
+<text x="584" y="193.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">12,5 %</text>
+<circle cx="590" cy="193.0" r="5.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="218.0" width="36.0" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="223.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4. Moins de fonctionnaires, surtout dans les bureaux ; fin de l'em…</text>
+<text x="584" y="223.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,6 %</text>
+<circle cx="590" cy="223.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="223.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="248.0" width="35.4" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="253.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5. Le millefeuille : supprimer un échelon, fusionner, moins de com…</text>
+<text x="584" y="253.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,4 %</text>
+<circle cx="590" cy="253.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="278.0" width="35.4" height="10" rx="2" fill="#00b894" fill-opacity="0.35"/>
+<text x="450" y="283.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6. Plus de fonctionnaires sur le terrain, mieux payés, mieux formé…</text>
+<text x="584" y="283.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,4 %</text>
+<circle cx="590" cy="283.0" r="5.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="308.0" width="22.4" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="313.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">7. Revenir sur les 80 km/h : 90 km/h sur le réseau secondaire</text>
+<text x="584" y="313.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6,6 %</text>
+<circle cx="590" cy="313.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="313.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="338.0" width="17.3" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="343.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8. Moins d'élus, moins de privilèges, moins de cumul ; supprimer l…</text>
+<text x="584" y="343.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5,1 %</text>
+<circle cx="590" cy="343.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="368.0" width="17.3" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="373.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9. Évaluer, contrôler, rendre des comptes : la Cour des comptes su…</text>
+<text x="584" y="373.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5,1 %</text>
+<circle cx="590" cy="373.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="373.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="398.0" width="8.2" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="403.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10. Le numérique oui, mais pas seul : garder l'accueil et le téléph…</text>
+<text x="584" y="403.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">2,4 %</text>
+<circle cx="590" cy="403.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="403.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<circle cx="850" cy="133.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="128.0" width="84.0" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="133.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">23 %</text>
+<text x="996" y="133.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Transports et mobilité : rouvrir les lignes, na…  (nouvelle)</text>
+<circle cx="850" cy="163.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="158.0" width="69.0" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="163.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">18,9 %</text>
+<text x="996" y="163.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Un plan national fixant un minimum de services…  (nouvelle)</text>
+<circle cx="850" cy="193.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="188.0" width="66.5" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="193.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">18,2 %</text>
+<text x="996" y="193.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Supprimer un échelon : départements, intercommu…</text>
+<circle cx="850" cy="223.0" r="5.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="218.0" width="49.7" height="10" rx="2" fill="#00b894" fill-opacity="0.35"/>
+<text x="984" y="223.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">13,6 %</text>
+<text x="996" y="223.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Réformer le statut de la fonction publique, moi…</text>
+<circle cx="850" cy="253.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="248.0" width="44.6" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="253.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">12,2 %</text>
+<text x="996" y="253.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Attirer entreprises, emplois, télétravail et se…  (nouvelle)</text>
+<circle cx="850" cy="283.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="278.0" width="40.5" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="283.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">11,1 %</text>
+<text x="996" y="283.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Élus exemplaires : casier vierge, inéligibilité…  (nouvelle)</text>
+<circle cx="850" cy="313.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="308.0" width="35.8" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="313.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9,8 %</text>
+<text x="996" y="313.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Un septennat, un mandat présidentiel unique, re…  (nouvelle)</text>
+<circle cx="850" cy="343.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="338.0" width="34.7" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="343.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9,5 %</text>
+<text x="996" y="343.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Densifier autour des bourgs, réhabiliter le bât…  (nouvelle)</text>
+<circle cx="850" cy="373.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="368.0" width="34.7" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="373.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9,5 %</text>
+<text x="996" y="373.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Déchets, ordures ménagères et taxes locales : r…  (nouvelle)</text>
+<circle cx="850" cy="403.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="398.0" width="32.5" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="403.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,9 %</text>
+<text x="996" y="403.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Réduire les dépenses publiques et le train de v…  (nouvelle)</text>
+<circle cx="850" cy="433.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="428.0" width="31.8" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="433.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,7 %</text>
+<text x="996" y="433.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Moins de parlementaires, de ministres et d'élus  (nouvelle)</text>
+<circle cx="850" cy="463.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="458.0" width="29.6" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="463.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,1 %</text>
+<text x="996" y="463.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Garder l'identité du village : pas de fusion fo…  (nouvelle)</text>
+<circle cx="850" cy="493.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="488.0" width="22.6" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="493.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6,2 %</text>
+<text x="996" y="493.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Supprimer ou transformer le Sénat, le CESE et l…</text>
+<circle cx="850" cy="523.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="518.0" width="17.9" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="523.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4,9 %</text>
+<text x="996" y="523.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Reconnaître le vote blanc, le vote obligatoire…  (nouvelle)</text>
+<circle cx="850" cy="553.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="548.0" width="11.3" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="553.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3,1 %</text>
+<text x="996" y="553.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Référendum d'initiative citoyenne, assemblées t…  (nouvelle)</text>
+<circle cx="850" cy="583.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="578.0" width="11.3" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="583.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3,1 %</text>
+<text x="996" y="583.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Un État stratège : planification, long terme, c…  (nouvelle)</text>
+<circle cx="850" cy="613.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="608.0" width="9.9" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="613.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">2,7 %</text>
+<text x="996" y="613.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Défendre la chasse et les chasseurs, utiles con…  (nouvelle)</text>
+<circle cx="850" cy="643.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="638.0" width="9.9" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="643.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">2,7 %</text>
+<text x="996" y="643.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Fusionner les communes de moins de 500 habitant…  (nouvelle)</text>
+<circle cx="850" cy="673.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="668.0" width="9.9" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="673.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">2,7 %</text>
+<text x="996" y="673.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Rendre aux collectivités leurs ressources et mo…  (nouvelle)</text>
+<circle cx="850" cy="703.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="698.0" width="9.9" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="703.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">2,7 %</text>
+<text x="996" y="703.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Ruralité · Vie du village : associations, équipements spor…  (nouvelle)</text>
+<text x="24" y="758" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Barres : part des propositions dans son corpus, échelles séparées pour 2019 et 2026. Calculé le 2026-12-04 par Outils/graphes_2019_2026.py depuis 2019-et-2026-jura-39.json (mistral-nemo, local).</text>
+</svg>
