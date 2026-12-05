@@ -17,6 +17,41 @@
   var voile = document.getElementById("voile");
   var boutonMenu = document.getElementById("menu");
   var routeCourante = "accueil";
+  var ancreCourante = "";
+
+  // ---- partager l'écran ouvert (Didier, 5 décembre 2026, 1 h 46 : la fonction rêvée de la nuit, « social mail ? »,
+  // puis « good one ») : le menu du téléphone (WhatsApp, Gmail, Facebook, X, SMS) avec le lien exact de l'écran, pour
+  // que celui qui reçoit arrive là où l'on était. Aucun serveur, rien de gardé. Sur un écran qui suit le département
+  // choisi sur ce téléphone (« 2019 et 2026 », la carte), le département affiché entre dans le lien : sinon celui qui
+  // reçoit verrait le sien, pas celui qu'on lui montre.
+  function lienDeLEcran() {
+    var ancre = ancreCourante;
+    var chemin = ancre.split("?")[0];
+    var parametres = new URLSearchParams(ancre.split("?")[1] || "");
+    var choix = { "2019-et-2026": "page-2019-dep", "carte": "carte-dep" }[chemin];
+    var liste = choix && document.getElementById(choix);
+    if (liste && liste.value && !parametres.get("dep")) parametres.set("dep", liste.value);
+    var requete = parametres.toString();
+    var base = location.href.split("#")[0];
+    return chemin || requete ? base + "#/" + chemin + (requete ? "?" + requete : "") : base;
+  }
+  function titreDeLEcran() {
+    var titre = document.querySelector("#vue h1, #vue h2");
+    var nom = (donnees && donnees.titre) || document.title;
+    return titre && titre.textContent.trim() ? titre.textContent.trim() + " — " + nom : nom;
+  }
+  document.getElementById("partager-ecran").addEventListener("click", function () {
+    var lien = lienDeLEcran();
+    var titre = titreDeLEcran();
+    if (navigator.share) {
+      navigator.share({ title: titre, text: titre, url: lien }).catch(function () { /* partage annulé : rien à faire */ });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(titre + "\n" + lien).then(function () { alert("Lien copié : collez-le où vous voulez."); },
+        function () { window.prompt("Copiez ce lien :", lien); });
+    } else {
+      window.prompt("Copiez ce lien :", lien);
+    }
+  });
 
   // ---- petits outils
   function echapper(texte) {
@@ -748,13 +783,14 @@
     else if (chemin === "a-propos") { route = "a-propos"; afficherAPropos(); }
     else afficherAccueil();
     routeCourante = route;
+    ancreCourante = ancre;
     document.querySelectorAll(".barre-basse a, .tiroir a[data-route]").forEach(function (a) {
       a.classList.toggle("actif", a.getAttribute("data-route") === route);
     });
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=65d2134909").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=d39667f84c").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
