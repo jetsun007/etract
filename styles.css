@@ -272,3 +272,12 @@ details.repli[open] > summary::before { transform: rotate(90deg); }
   .barre-basse { left: 50%; transform: translateX(-50%); width: var(--largeur); border: 1px solid var(--trait); border-bottom: 0; border-radius: var(--rayon) var(--rayon) 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tiroir { animation: none; } }
+/* Le bandeau « installer sur iPhone » (5 décembre 2026) : Safari ne propose jamais l'installation de lui-même. */
+.bandeau-iphone { position: fixed; left: 0.75rem; right: 0.75rem; bottom: calc(4.5rem + env(safe-area-inset-bottom)); z-index: 30;
+  background: var(--accent); color: #fff; border-radius: var(--rayon); padding: 0.8rem 2.6rem 0.8rem 1rem;
+  font-size: 0.95rem; line-height: 1.4; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+.bandeau-iphone b { font-weight: 700; }
+.bandeau-iphone svg { width: 1.1em; height: 1.1em; vertical-align: -0.15em; fill: none; stroke: currentColor; stroke-width: 2; }
+.bandeau-iphone button { position: absolute; top: 0.35rem; right: 0.35rem; background: none; border: 0; color: #fff;
+  font-size: 1.4rem; width: 2.2rem; height: 2.2rem; cursor: pointer; }
+@media (min-width: 48rem) { .bandeau-iphone { left: 50%; right: auto; transform: translateX(-50%); width: min(30rem, 90vw); } }

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="774" viewBox="0 0 1500 774" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1500" height="100%" fill="#ffffff"/>
+<text x="24" y="28" font-size="20" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal" dominant-baseline="middle">La démocratie et la citoyenneté : 2019 face à 2026</text>
+<text x="24" y="54" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Grand Débat 2019, 141 contributions lues (Lozère (48)), les dix familles les plus fréquentes · cahier de doléances 2026, rubriques Démocratie, Institutions</text>
+<circle cx="30" cy="80" r="5.5" fill="#257de0"/>
+<text x="42" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">revient</text>
+<circle cx="125" cy="80" r="5.5" fill="#00b894"/>
+<text x="137" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">sujet proche</text>
+<circle cx="255" cy="80" r="5.5" fill="#f47230"/>
+<text x="267" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">disparue des dix premières</text>
+<circle cx="483" cy="80" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<text x="495" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">nouvelle en 2026</text>
+<text x="590" y="104" font-size="14" fill="#666666" text-anchor="middle" font-weight="bold" font-style="normal" dominant-baseline="middle">2019</text>
+<text x="850" y="104" font-size="14" fill="#666666" text-anchor="middle" font-weight="bold" font-style="normal" dominant-baseline="middle">2026</text>
+<line x1="590" y1="118" x2="590" y2="403.0" stroke="#d9d9d9"/>
+<line x1="850" y1="118" x2="850" y2="703.0" stroke="#d9d9d9"/>
+<path d="M590,133.0 C720.0,133.0 720.0,133.0 850,133.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,163.0 C720.0,163.0 720.0,253.0 850,253.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,163.0 C720.0,163.0 720.0,373.0 850,373.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,193.0 C720.0,193.0 720.0,583.0 850,583.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,193.0 C720.0,193.0 720.0,643.0 850,643.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,223.0 C720.0,223.0 720.0,613.0 850,613.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,253.0 C720.0,253.0 720.0,343.0 850,343.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,283.0 C720.0,283.0 720.0,703.0 850,703.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,313.0 C720.0,313.0 720.0,343.0 850,343.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,313.0 C720.0,313.0 720.0,553.0 850,553.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<rect x="462" y="128.0" width="84.0" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="133.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">1. Moins d'élus et moins d'échelons : députés, sénateurs, conseill…</text>
+<text x="584" y="133.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">19,2 %</text>
+<circle cx="590" cy="133.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="158.0" width="70.9" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="163.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">2. Des élus exemplaires : casier vierge, moins de privilèges, comp…</text>
+<text x="584" y="163.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">16,2 %</text>
+<circle cx="590" cy="163.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="188.0" width="63.9" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="193.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3. Consulter les citoyens entre deux élections : débats, réunions…</text>
+<text x="584" y="193.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">14,6 %</text>
+<circle cx="590" cy="193.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="218.0" width="60.4" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="223.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4. Le non-cumul : des mandats, dans le temps ; limiter la durée, l…</text>
+<text x="584" y="223.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">13,8 %</text>
+<circle cx="590" cy="223.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="248.0" width="60.4" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="253.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5. Rendre le vote obligatoire</text>
+<text x="584" y="253.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">13,8 %</text>
+<circle cx="590" cy="253.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="278.0" width="53.8" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="283.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6. Engagement citoyen : service civique ou national, bénévolat rec…</text>
+<text x="584" y="283.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">12,3 %</text>
+<circle cx="590" cy="283.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="308.0" width="47.2" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="313.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">7. Reconnaître et compter le vote blanc, annuler l'élection s'il l…</text>
+<text x="584" y="313.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,8 %</text>
+<circle cx="590" cy="313.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="338.0" width="37.2" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="343.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8. Instaurer la proportionnelle, au moins une dose</text>
+<text x="584" y="343.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,5 %</text>
+<circle cx="590" cy="343.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="343.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="368.0" width="30.2" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="373.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9. Un référendum facile : RIC, RIP à seuil abaissé, référendums lo…</text>
+<text x="584" y="373.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6,9 %</text>
+<circle cx="590" cy="373.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="373.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="398.0" width="27.1" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="403.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10. Incivilités : sanctionner vite, éduquer au respect, police de p…</text>
+<text x="584" y="403.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6,2 %</text>
+<circle cx="590" cy="403.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="403.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<circle cx="850" cy="133.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="128.0" width="84.0" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="133.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">18,2 %</text>
+<text x="996" y="133.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Supprimer un échelon : départements, intercommu…</text>
+<circle cx="850" cy="163.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="158.0" width="73.4" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="163.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">15,9 %</text>
+<text x="996" y="163.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Référendum d'initiative citoyenne, référendums…  (nouvelle)</text>
+<circle cx="850" cy="193.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="188.0" width="66.9" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="193.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">14,5 %</text>
+<text x="996" y="193.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Moins de parlementaires, de ministres et d'élus…  (nouvelle)</text>
+<circle cx="850" cy="223.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="218.0" width="62.8" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="223.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">13,6 %</text>
+<text x="996" y="223.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Réformer le statut de la fonction publique, moi…  (nouvelle)</text>
+<circle cx="850" cy="253.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="248.0" width="51.2" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="253.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">11,1 %</text>
+<text x="996" y="253.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Élus exemplaires : casier vierge, inéligibilité…</text>
+<circle cx="850" cy="283.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="278.0" width="49.8" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="283.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,8 %</text>
+<text x="996" y="283.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Revoir la Constitution et la Ve République : ma…  (nouvelle)</text>
+<circle cx="850" cy="313.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="308.0" width="45.2" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="313.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9,8 %</text>
+<text x="996" y="313.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Un septennat, un mandat présidentiel unique, re…  (nouvelle)</text>
+<circle cx="850" cy="343.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="338.0" width="41.5" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="343.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9 %</text>
+<text x="996" y="343.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Reconnaître le vote blanc, rendre le vote oblig…</text>
+<circle cx="850" cy="373.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="368.0" width="41.5" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="373.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9 %</text>
+<text x="996" y="373.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Élus exemplaires : casier vierge, inéligibilité…</text>
+<circle cx="850" cy="403.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="398.0" width="41.1" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="403.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,9 %</text>
+<text x="996" y="403.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Réduire les dépenses publiques et le train de v…  (nouvelle)</text>
+<circle cx="850" cy="433.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="428.0" width="40.2" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="433.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,7 %</text>
+<text x="996" y="433.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Moins de parlementaires, de ministres et d'élus  (nouvelle)</text>
+<circle cx="850" cy="463.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="458.0" width="37.4" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="463.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,1 %</text>
+<text x="996" y="463.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · La proportionnelle et le mode de scrutin  (nouvelle)</text>
+<circle cx="850" cy="493.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="488.0" width="28.6" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="493.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6,2 %</text>
+<text x="996" y="493.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Supprimer ou transformer le Sénat, le CESE et l…  (nouvelle)</text>
+<circle cx="850" cy="523.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="518.0" width="26.8" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="523.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5,8 %</text>
+<text x="996" y="523.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Médias, financement des partis, temps de parole…  (nouvelle)</text>
+<circle cx="850" cy="553.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="548.0" width="22.6" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="553.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4,9 %</text>
+<text x="996" y="553.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Reconnaître le vote blanc, le vote obligatoire…</text>
+<circle cx="850" cy="583.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="578.0" width="20.3" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="583.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4,4 %</text>
+<text x="996" y="583.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Des assemblées citoyennes tirées au sort</text>
+<circle cx="850" cy="613.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="608.0" width="18.0" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="613.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3,9 %</text>
+<text x="996" y="613.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Interdire le cumul des mandats et les limiter d…</text>
+<circle cx="850" cy="643.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="638.0" width="14.3" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="643.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3,1 %</text>
+<text x="996" y="643.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Référendum d'initiative citoyenne, assemblées t…</text>
+<circle cx="850" cy="673.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="668.0" width="14.3" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="673.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3,1 %</text>
+<text x="996" y="673.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Institutions · Un État stratège : planification, long terme, c…  (nouvelle)</text>
+<circle cx="850" cy="703.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="698.0" width="8.3" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="703.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">1,8 %</text>
+<text x="996" y="703.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Démocratie · Un service national ou civique obligatoire pour…</text>
+<text x="24" y="758" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Barres : part des propositions dans son corpus, échelles séparées pour 2019 et 2026. Calculé le 2026-12-05 par Outils/graphes_2019_2026.py depuis 2019-et-2026-lozere-48.json (mistral-nemo, local).</text>
+</svg>

@@ -792,7 +792,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=faf4846885").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=a6d351c137").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
@@ -822,4 +822,27 @@
       location.reload();
     });
   }
+
+  // L'iPhone (5 décembre 2026, Didier : « ces gens à Paris, ils ont tous des iPhone ») : Safari n'offre jamais
+  // d'installer une page web ; on montre donc le geste, une fois, sur iPhone et iPad seulement, tant que l'appli
+  // n'est pas déjà ouverte depuis l'écran d'accueil. Fermé, il ne revient plus.
+  (function () {
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var installee = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    var vu = false;
+    try { vu = localStorage.getItem("bandeau-iphone-ferme") === "1"; } catch (e) { /* navigation privée */ }
+    if (!ios || installee || vu) return;
+    var partage = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
+    var b = document.createElement("div");
+    b.className = "bandeau-iphone";
+    b.setAttribute("role", "note");
+    b.innerHTML = "Pour l'avoir comme une appli : touchez " + partage + " <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>."
+      + '<button type="button" aria-label="Fermer">×</button>';
+    b.querySelector("button").addEventListener("click", function () {
+      b.remove();
+      try { localStorage.setItem("bandeau-iphone-ferme", "1"); } catch (e) { /* tant pis */ }
+    });
+    document.body.appendChild(b);
+  })();
 })();
