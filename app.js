@@ -44,7 +44,9 @@
     var lien = lienDeLEcran();
     var titre = titreDeLEcran();
     if (navigator.share) {
-      navigator.share({ title: titre, text: titre, url: lien }).catch(function () { /* partage annulé : rien à faire */ });
+      // Sans « text » : le 5 décembre 2026 à 1 h 58, sur le Redmi, le menu montrait deux fois le titre et pas le lien
+      // (capture de Didier) ; avec le titre et l'adresse seuls, l'aperçu dit où mène le partage.
+      navigator.share({ title: titre, url: lien }).catch(function () { /* partage annulé : rien à faire */ });
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(titre + "\n" + lien).then(function () { alert("Lien copié : collez-le où vous voulez."); },
         function () { window.prompt("Copiez ce lien :", lien); });
@@ -790,7 +792,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=d39667f84c").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=c099619e0e").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
