@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="474" viewBox="0 0 1500 474" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1500" height="100%" fill="#ffffff"/>
+<text x="24" y="28" font-size="20" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal" dominant-baseline="middle">La fiscalité et les dépenses publiques : 2019 face à 2026</text>
+<text x="24" y="54" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Grand Débat 2019, 558 contributions lues (Haute-Loire (43)), les dix familles les plus fréquentes · cahier de doléances 2026, rubrique Économie</text>
+<circle cx="30" cy="80" r="5.5" fill="#257de0"/>
+<text x="42" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">revient</text>
+<circle cx="125" cy="80" r="5.5" fill="#00b894"/>
+<text x="137" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">sujet proche</text>
+<circle cx="255" cy="80" r="5.5" fill="#f47230"/>
+<text x="267" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">disparue des dix premières</text>
+<circle cx="483" cy="80" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<text x="495" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">nouvelle en 2026</text>
+<text x="590" y="104" font-size="14" fill="#666666" text-anchor="middle" font-weight="bold" font-style="normal" dominant-baseline="middle">2019</text>
+<text x="850" y="104" font-size="14" fill="#666666" text-anchor="middle" font-weight="bold" font-style="normal" dominant-baseline="middle">2026</text>
+<line x1="590" y1="118" x2="590" y2="403.0" stroke="#d9d9d9"/>
+<line x1="850" y1="118" x2="850" y2="403.0" stroke="#d9d9d9"/>
+<path d="M590,163.0 C720.0,163.0 720.0,313.0 850,313.0" fill="none" stroke="#00b894" stroke-width="2" stroke-opacity="0.85" stroke-dasharray="7 5"/>
+<path d="M590,283.0 C720.0,283.0 720.0,373.0 850,373.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,313.0 C720.0,313.0 720.0,313.0 850,313.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<path d="M590,403.0 C720.0,403.0 720.0,163.0 850,163.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="0.85"/>
+<rect x="462" y="128.0" width="84.0" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="133.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">1. Lutter contre l'évasion et la fraude fiscales, les paradis fisc…</text>
+<text x="584" y="133.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">13 %</text>
+<circle cx="590" cy="133.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="133.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="158.0" width="67.8" height="10" rx="2" fill="#00b894" fill-opacity="0.35"/>
+<text x="450" y="163.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">2. Les aides sociales et les allocations : contrôler, conditionner…</text>
+<text x="584" y="163.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,5 %</text>
+<circle cx="590" cy="163.0" r="5.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="188.0" width="67.8" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="193.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3. Un impôt sur le revenu plus progressif : plus de tranches, les…</text>
+<text x="584" y="193.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,5 %</text>
+<circle cx="590" cy="193.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="193.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="218.0" width="65.3" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="223.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4. Informer les citoyens sur l'usage de l'argent public : où va ch…</text>
+<text x="584" y="223.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,1 %</text>
+<circle cx="590" cy="223.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="223.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="248.0" width="57.5" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="253.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5. Baisser la TVA, d'abord sur les produits de première nécessité</text>
+<text x="584" y="253.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,9 %</text>
+<circle cx="590" cy="253.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="253.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="278.0" width="54.9" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="283.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6. Un impôt sur le revenu pour tous, même symbolique, sur tous les…</text>
+<text x="584" y="283.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8,5 %</text>
+<circle cx="590" cy="283.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="308.0" width="46.5" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="313.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">7. Supprimer les niches fiscales, le CICE et les exonérations</text>
+<text x="584" y="313.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">7,2 %</text>
+<circle cx="590" cy="313.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="462" y="338.0" width="34.9" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="343.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">8. Un impôt plus juste : chacun selon ses moyens, proportionnel au…</text>
+<text x="584" y="343.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5,4 %</text>
+<circle cx="590" cy="343.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="343.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="368.0" width="33.6" height="10" rx="2" fill="#f47230" fill-opacity="0.35"/>
+<text x="450" y="373.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">9. Simplifier la fiscalité, la rendre lisible, stable et compréhen…</text>
+<text x="584" y="373.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5,2 %</text>
+<circle cx="590" cy="373.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="373.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="middle">disparue des dix premières</text>
+<rect x="462" y="398.0" width="31.7" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="450" y="403.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10. Faire payer les grandes entreprises ; alléger les charges des T…</text>
+<text x="584" y="403.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4,9 %</text>
+<circle cx="590" cy="403.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="850" cy="133.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="128.0" width="84.0" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="133.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">15,2 %</text>
+<text x="996" y="133.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Protéger la production française : préférence nationale…  (nouvelle)</text>
+<circle cx="850" cy="163.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="158.0" width="69.6" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="163.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">12,6 %</text>
+<text x="996" y="163.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Baisser les charges et simplifier la vie des TPE et PME</text>
+<circle cx="850" cy="193.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="188.0" width="58.0" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="193.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">10,5 %</text>
+<text x="996" y="193.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Rigueur : baisser massivement les dépenses publiques et r…  (nouvelle)</text>
+<circle cx="850" cy="223.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="218.0" width="42.0" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="223.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">7,6 %</text>
+<text x="996" y="223.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Faire contribuer les très riches : taxe Zucman, impôt sur…  (nouvelle)</text>
+<circle cx="850" cy="253.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="248.0" width="38.1" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="253.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6,9 %</text>
+<text x="996" y="253.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Moins de fonctionnaires, une administration plus simple  (nouvelle)</text>
+<circle cx="850" cy="283.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="278.0" width="35.4" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="283.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">6,4 %</text>
+<text x="996" y="283.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Mieux payer le travail : salaires nets, primes, heures su…  (nouvelle)</text>
+<circle cx="850" cy="313.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="308.0" width="31.5" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="313.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">5,7 %</text>
+<text x="996" y="313.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Supprimer ou conditionner les aides aux entreprises et le…</text>
+<circle cx="850" cy="343.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="338.0" width="24.3" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="343.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4,4 %</text>
+<text x="996" y="343.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Taxer ce qui nuit : pollution, spéculation, transactions…  (nouvelle)</text>
+<circle cx="850" cy="373.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="862" y="368.0" width="23.8" height="10" rx="2" fill="#257de0" fill-opacity="0.35"/>
+<text x="984" y="373.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">4,3 %</text>
+<text x="996" y="373.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Un impôt pour tous, même symbolique</text>
+<circle cx="850" cy="403.0" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<rect x="862" y="398.0" width="21.6" height="10" rx="2" fill="#666666" fill-opacity="0.35"/>
+<text x="984" y="403.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">3,9 %</text>
+<text x="996" y="403.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Le pouvoir d'achat et les prix : énergie, électricité, ca…  (nouvelle)</text>
+<text x="24" y="458" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Barres : part des propositions dans son corpus, échelles séparées pour 2019 et 2026. Calculé le 2026-12-06 par Outils/graphes_2019_2026.py depuis 2019-et-2026-haute-loire-43.json (mistral-nemo, local).</text>
+</svg>
