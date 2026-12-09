@@ -363,6 +363,12 @@
     if (!departement) {
       html += '<a class="carte-lien carte-accent" href="#/departement" style="margin-bottom:1rem"><span>Choisir mon département<span class="sous">Pour voir, dans chaque rubrique, ce qui vient de chez vous.</span></span><span class="chiffre">›</span></a>';
     }
+    if (donnees.carte_france) {
+      // Didier, 9 déc. 2026, 14 h 35 : « une carte dynamique à l'accueil serait bien aussi » ; calculée par Outils/carte_france.py
+      html += '<details class="carte repli" open><summary>« 2019 et 2026 », département par département</summary>' +
+        '<p class="sourdine">Touchez votre département pour ouvrir sa page.</p>' + donnees.carte_france +
+        '<p class="sourdine" style="margin:.5rem 0 0">' + echapper(donnees.carte_france_note) + '</p></details>';
+    }
     html += '<ul class="cartes">' + donnees.rubriques.map(function (r) { return carteRubrique(r, ""); }).join("") + '</ul>';
     html += '<details class="carte repli" open><summary>Les ' + donnees.rubriques.length + ' rubriques en un regard</summary>' + donnees.graphique_rubriques + '</details>';
     html += pied();
@@ -797,7 +803,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=a0693dbdef").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=999823cf23").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
