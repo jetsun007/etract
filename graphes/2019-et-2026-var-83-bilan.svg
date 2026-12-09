@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="502" viewBox="0 0 1300 502" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1300" height="100%" fill="#ffffff"/>
+<text x="24" y="28" font-size="20" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal" dominant-baseline="middle">Var (83), 2019 et 2026 : ce qui revient, ce qui a disparu, ce qui est nouveau</text>
+<text x="24" y="54" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Pour chaque thème : en haut, le sort des dix familles de 2019 ; en bas, les familles de 2026, reconnues ou nouvelles. Une case = une famille.</text>
+<circle cx="30" cy="80" r="5.5" fill="#257de0"/>
+<text x="42" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">revient</text>
+<circle cx="125" cy="80" r="5.5" fill="#00b894"/>
+<text x="137" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">sujet proche</text>
+<circle cx="255" cy="80" r="5.5" fill="#f47230"/>
+<text x="267" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">disparue des dix premières</text>
+<circle cx="483" cy="80" r="5" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<text x="495" y="80" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">nouvelle en 2026</text>
+<text x="340" y="130" font-size="13" fill="#191919" text-anchor="end" font-weight="bold" font-style="normal" dominant-baseline="middle">La fiscalité et les dépenses publiques</text>
+<text x="340" y="148" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">↔ Économie (2026)</text>
+<text x="388" y="130" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="italic" dominant-baseline="middle">2019</text>
+<text x="388" y="170" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="italic" dominant-baseline="middle">2026</text>
+<rect x="401" y="122" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="434" y="122" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="467" y="122" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="500" y="122" width="31" height="16" rx="3" fill="#00b894"/>
+<rect x="533" y="122" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="566" y="122" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="599" y="122" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="632" y="122" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="665" y="122" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="698" y="122" width="31" height="16" rx="3" fill="#f47230"/>
+<text x="742" y="130" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">3 reviennent · 1 proches · 6 disparues</text>
+<rect x="401" y="162" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="434" y="162" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="467" y="162" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="501" y="163" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="534" y="163" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="567" y="163" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="600" y="163" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="633" y="163" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="666" y="163" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="699" y="163" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="742" y="170" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">3 reconnues · 7 nouvelles, sur 10</text>
+<text x="340" y="216" font-size="13" fill="#191919" text-anchor="end" font-weight="bold" font-style="normal" dominant-baseline="middle">La démocratie et la citoyenneté</text>
+<text x="340" y="234" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">↔ Démocratie, Institutions (2026)</text>
+<text x="388" y="216" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="italic" dominant-baseline="middle">2019</text>
+<text x="388" y="256" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="italic" dominant-baseline="middle">2026</text>
+<rect x="401" y="208" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="434" y="208" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="467" y="208" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="500" y="208" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="533" y="208" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="566" y="208" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="599" y="208" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="632" y="208" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="665" y="208" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="698" y="208" width="31" height="16" rx="3" fill="#f47230"/>
+<text x="742" y="216" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">7 reviennent · 3 disparues</text>
+<rect x="401" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="434" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="467" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="500" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="533" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="566" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="599" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="632" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="665" y="248" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="699" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="732" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="765" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="798" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="831" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="864" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="897" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="930" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="963" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="996" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="1029" y="249" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="1072" y="256" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">9 reconnues · 11 nouvelles, sur 20</text>
+<line x1="24" y1="192" x2="1276" y2="192" stroke="#d9d9d9"/>
+<text x="340" y="302" font-size="13" fill="#191919" text-anchor="end" font-weight="bold" font-style="normal" dominant-baseline="middle">L'organisation de l'État et des service…</text>
+<text x="340" y="320" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">↔ Institutions, Ruralité (2026)</text>
+<text x="388" y="302" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="italic" dominant-baseline="middle">2019</text>
+<text x="388" y="342" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="italic" dominant-baseline="middle">2026</text>
+<rect x="401" y="294" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="434" y="294" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="467" y="294" width="31" height="16" rx="3" fill="#00b894"/>
+<rect x="500" y="294" width="31" height="16" rx="3" fill="#00b894"/>
+<rect x="533" y="294" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="566" y="294" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="599" y="294" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="632" y="294" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="665" y="294" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="698" y="294" width="31" height="16" rx="3" fill="#f47230"/>
+<text x="742" y="302" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">2 reviennent · 2 proches · 6 disparues</text>
+<rect x="401" y="334" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="434" y="334" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="467" y="334" width="31" height="16" rx="3" fill="#00b894"/>
+<rect x="501" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="534" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="567" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="600" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="633" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="666" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="699" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="732" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="765" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="798" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="831" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="864" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="897" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="930" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="963" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="996" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="1029" y="335" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="1072" y="342" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">3 reconnues · 17 nouvelles, sur 20</text>
+<line x1="24" y1="278" x2="1276" y2="278" stroke="#d9d9d9"/>
+<text x="340" y="388" font-size="13" fill="#191919" text-anchor="end" font-weight="bold" font-style="normal" dominant-baseline="middle">La transition écologique</text>
+<text x="340" y="406" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal" dominant-baseline="middle">↔ Environnement (2026)</text>
+<text x="388" y="388" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="italic" dominant-baseline="middle">2019</text>
+<text x="388" y="428" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" font-style="italic" dominant-baseline="middle">2026</text>
+<rect x="401" y="380" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="434" y="380" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="467" y="380" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="500" y="380" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="533" y="380" width="31" height="16" rx="3" fill="#00b894"/>
+<rect x="566" y="380" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="599" y="380" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="632" y="380" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="665" y="380" width="31" height="16" rx="3" fill="#f47230"/>
+<rect x="698" y="380" width="31" height="16" rx="3" fill="#f47230"/>
+<text x="742" y="388" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">4 reviennent · 1 proches · 5 disparues</text>
+<rect x="401" y="420" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="434" y="420" width="31" height="16" rx="3" fill="#257de0"/>
+<rect x="467" y="420" width="31" height="16" rx="3" fill="#00b894"/>
+<rect x="501" y="421" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="534" y="421" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="567" y="421" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="600" y="421" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="633" y="421" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="666" y="421" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<rect x="699" y="421" width="29" height="14" rx="3" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="742" y="428" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">3 reconnues · 7 nouvelles, sur 10</text>
+<line x1="24" y1="364" x2="1276" y2="364" stroke="#d9d9d9"/>
+<text x="24" y="486" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal" dominant-baseline="middle">Barres : part des propositions dans son corpus, échelles séparées pour 2019 et 2026. Calculé le 2026-12-08 par Outils/graphes_2019_2026.py depuis 2019-et-2026-var-83.json (mistral-nemo, local).</text>
+</svg>
