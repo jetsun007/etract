@@ -395,6 +395,11 @@
       '<h2 id="chiffres">En chiffres</h2>' +
       '<div class="carte"><h3>Les contributions les plus soutenues</h3>' + r.graphique_soutiens + '</div>' +
       '<div class="carte"><h3>Les départements qui en parlent le plus</h3>' + r.graphique_departements + '</div>' +
+      // Le bouton « déposer » (ce-qui-attend-Didier.md, point 8 ; Didier, 9 déc. 2026 : « 2 ») : il ouvre la rubrique
+      // sur le cahier officiel, où « Je signale un problème » demande une inscription (relevé le 9 déc. 2026, 14 h 30 :
+      // le formulaire n'accepte pas de texte passé dans le lien). Rien ne passe par l'appli ni par le comité.
+      '<div class="carte"><h3>À vous</h3><p>Ce sujet vous concerne ? Déposez votre doléance dans le cahier officiel, de votre main. npolony.fr demande une inscription.</p>' +
+      '<div class="boutons" style="margin-bottom:0"><a class="bouton" href="' + r.url_site + '" rel="noopener" target="_blank">Déposer ma doléance ↗</a></div></div>' +
       '<div class="boutons"><a class="bouton secondaire" href="#/noter?rubrique=' + encodeURIComponent(r.nom) + '">Noter une parole sur ce sujet</a></div>' +
       pied();
     var lien = document.getElementById("vers-chiffres");
@@ -792,7 +797,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=4d7ee93cfe").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=a0693dbdef").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]

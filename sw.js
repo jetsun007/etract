@@ -1,5 +1,5 @@
 // ManiTract — garde tout le site en cache pour lire hors ligne. La version change à chaque construction qui change un fichier.
-var CACHE = "manitract-8c5edbb56f2c";
+var CACHE = "manitract-23ce03b60a0a";
 var FICHIERS = [
   "./",
   "app.js",
