@@ -162,6 +162,14 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; }
 .camp .position { margin: 0.2rem 0 0; font-weight: 600; }
 .camp .chiffre-camp { font-weight: 700; font-variant-numeric: tabular-nums; }
 .vide { margin: 0; }
+/* les solutions les plus probables : un palier par précédent */
+.palier { margin: 0.9rem 0 0.2rem; font-weight: 700; }
+.palier .sous { display: block; font-weight: 400; color: var(--encre-douce); font-size: 0.95rem; }
+.probable { padding: 0.55rem 0; border-bottom: 1px solid var(--trait); }
+.probable:last-child { border-bottom: 0; }
+.probable h4 { margin: 0; font-size: 1rem; }
+.probable .precedent { margin: 0.2rem 0 0; font-size: 0.95rem; }
+.antenne { margin: 0.9rem 0 0; padding: 0.6rem 0.75rem; border-left: 3px solid var(--trait); font-size: 0.95rem; }
 .extrait { display: block; font-weight: 400; color: var(--encre-douce); font-size: 0.95rem; margin-top: 0.25rem; }
 .extrait mark { background: transparent; color: var(--encre); font-weight: 700; }
 .groupe-titre { font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-douce); margin: 1.25rem 0 0.6rem; }

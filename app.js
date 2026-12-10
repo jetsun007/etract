@@ -142,6 +142,38 @@
     return '<article class="desaccord"><h3>' + echapper(d.sujet) + '</h3><div class="camps">' + campHtml(d.camp_a, "A") + campHtml(d.camp_b, "B") + '</div>' +
       (d.note ? '<p class="meta">' + echapper(d.note) + '</p>' : '') + '</article>';
   }
+  // ---- les solutions les plus probables (Outils/cahier_precedents.py) : par précédent réel, puis par convergence
+  var PALIERS = {
+    applique: ["Déjà appliquées ailleurs, résultats documentés", "Elles ont fait leurs preuves quelque part ; reste à voir si elles marcheraient ici."],
+    discute: ["Essayées, résultats discutés", "Elles ont existé ; ce qu’elles ont donné se discute, et le dire évite de promettre trop."],
+    aucun: ["Séduisantes, jamais essayées", "Pas de précédent connu : à essayer en petit avant de les promettre en grand."]
+  };
+  function probableHtml(f) {
+    return '<article class="probable"><h4>' + echapper(f.nom) + '</h4>' +
+      (f.ou ? '<p class="precedent"><strong>Où :</strong> ' + echapper(f.ou) + '</p>' : '') +
+      '<p class="precedent">' + echapper(f.resultat) + '</p>' +
+      '<p class="meta" style="margin:0.15rem 0 0">' + nombre(f.nombre) + ' contributions · ' + f.departements_distincts + ' départements · ' + nombre(f.soutiens) + ' soutiens' +
+      (f.temoin ? ' · <a href="' + f.temoin.lien + '" rel="noopener" target="_blank">n° ' + f.temoin.numero + '</a>' : '') + '</p></article>';
+  }
+  function blocProbables(r) {
+    var p = r.probables;
+    if (!p) return '';
+    var html = '<section class="carte" id="probables"><h2 style="margin-top:0">Les solutions les plus probables</h2>' +
+      '<p class="sourdine">Les mêmes familles que le condensé, rangées d’abord par ce qu’elles ont donné ailleurs, puis par le nombre de contributions et de départements qui les proposent chacun de leur côté.</p>';
+    Object.keys(PALIERS).forEach(function (cle) {
+      var liste = p.familles.filter(function (f) { return f.palier === cle; });
+      if (!liste.length) return;
+      html += '<p class="palier">' + PALIERS[cle][0] + '<span class="sous">' + PALIERS[cle][1] + '</span></p>' + liste.map(probableHtml).join("");
+    });
+    var sujets = p.familles.filter(function (f) { return f.palier === "sujet"; });
+    if (sujets.length) html += '<p class="meta" style="margin-top:0.8rem">Des sujets plus que des mesures, sans précédent à juger : ' + sujets.map(function (f) { return echapper(f.nom); }).join(" ; ") + '.</p>';
+    return html + '<p class="sourdine petit" style="margin-bottom:0">' + echapper(donnees.methode_probables) + ' Calculé le ' + dateFr(p.quand) + '.</p></section>';
+  }
+  function blocAntenne(r) {
+    if (!r.theme_antenne) return '';
+    return '<p class="antenne">Ce sujet fait ' + pourcent(Math.round(1000 * r.nombre / donnees.total) / 10) + ' des contributions du cahier. Combien pèse « ' + echapper(r.theme_antenne) +
+      ' » à l’antenne de CNews, BFM, Europe 1 et franceinfo : <a href="' + donnees.url_chaines + '" rel="noopener" target="_blank">Ce que disent les chaînes</a>, une mesure de Mani & Cie, bureau d’études indépendant de tout parti.</p>';
+  }
   function blocCondense(r) {
     var c = r.condense, html = '<section class="carte" id="condense"><h2 style="margin-top:0">Le condensé</h2>';
     if (!c) return html + '<p class="sourdine vide">Les propositions par fréquence et les désaccords de cette rubrique sont en cours de calcul. <a href="#/condense">Voir le condensé</a></p></section>';
@@ -152,9 +184,18 @@
     html += '<h3 class="groupe-titre" style="margin-top:0.4rem">Les propositions, par fréquence</h3>' + c.familles.map(familleHtml).join("");
     if (c.desaccords.length) html += '<h3 class="groupe-titre">Les désaccords</h3>' + c.desaccords.map(desaccordHtml).join("");
     if (c.note) html += '<p class="meta">' + echapper(c.note) + '</p>';
+    html += blocAntenne(r);
     html += '<p class="sourdine petit" style="margin-bottom:0">Une contribution qui propose deux mesures compte dans deux familles ; les soutiens éclairent le classement, ils ne le font pas. ' + echapper(c.methode) + '</p></section>';
     return html;
   }
+  // Le programme chiffré : la page bilan-etract.md, calculée par bilan_economique.py, convertie au build.
+  function afficherBilan() {
+    var b = donnees.bilan;
+    if (!b) { vue.innerHTML = '<h1>Le programme chiffré</h1><p class="sourdine">Cette page n’était pas calculée lors de cette construction.</p>' + pied(); return; }
+    vue.innerHTML = '<h1>' + echapper(b.titre) + '</h1><div class="carte synthese page-longue">' + b.html + '</div>' +
+      '<p class="sourdine petit">Page calculée' + (b.quand ? ' le ' + dateFr(b.quand) : '') + ' ; ordres de grandeur, à relire quand le programme complet sera publié.</p>' + pied();
+  }
+
   function afficherCondense() {
     var faites = donnees.rubriques.filter(function (r) { return r.condense; });
     var html = '<h1>Le condensé du cahier</h1>' +
@@ -165,6 +206,8 @@
       var c = r.condense;
       var corps = c ? '<ol class="points" style="margin-top:0.3rem">' + c.familles.slice(0, 3).map(function (f) {
             return '<li>' + echapper(f.nom) + ' <span class="meta" style="display:inline">· ' + nombre(f.nombre) + ' contributions, ' + pourcent(f.part_des_propositions) + '</span></li>'; }).join("") + '</ol>' +
+          (function () { var p = r.probables && r.probables.familles[0];
+            return p && p.palier === "applique" ? '<p class="meta" style="margin:0.2rem 0">La plus probable : ' + echapper(p.nom) + ' (déjà appliquée : ' + echapper(p.ou) + ')</p>' : ''; })() +
           '<p class="meta" style="margin:0">' + c.compte.familles + ' familles, ' + c.desaccords.length + ' désaccord' + (c.desaccords.length > 1 ? 's' : '') + ' · calculé le ' + dateFr(c.quand) + '</p>'
         : '<p class="sourdine vide">En cours de calcul.</p>';
       return '<section class="carte"><h2 style="margin:0 0 0.2rem;font-size:1.15rem"><a href="#/rubrique/' + r.slug + '">' + echapper(r.nom) + '</a></h2>' + corps + '</section>';
@@ -395,6 +438,7 @@
       '<a href="#condense" id="vers-condense">Condensé ↓</a> · <a href="#chiffres" id="vers-chiffres">En chiffres ↓</a> · <a href="' + r.url_site + '" rel="noopener" target="_blank">Sur npolony.fr ↗</a></p>' +
       sectionLocale +
       blocProgramme(r) +
+      blocProbables(r) +
       blocCondense(r) +
       '<h2>Ce que dit le cahier</h2>' +
       '<div class="synthese">' + r.html + '</div>' +
@@ -767,10 +811,12 @@
       (function () { var n = donnees.rubriques.filter(function (r) { return r.condense; }).length;
         return n ? '<p>Le condensé, les propositions par fréquence et les désaccords de chaque rubrique, est calculé par programme depuis la mesure que propose chaque contribution ; ' + n + ' rubriques sur ' + donnees.rubriques.length + ' l’ont, les autres sont en cours de calcul.</p>' : ''; })() +
       (donnees.programmes_2019_2026 ? '<p>« 2019 et 2026 » compare le Grand Débat national de 2019 (contributions publiques, data.gouv.fr) et le cahier de 2026 à la même grille, quatre thèmes, et pose en face les titres du sommaire de L’Avenir en commun ; la page est la même que celle du dossier, lue au moment de la construction' + ((donnees.programmes_2019_2026_departements || []).length ? ', et la même comparaison se lit département par département, côté 2019 les seules contributions du département (' + donnees.programmes_2019_2026_departements.map(function (d) { return d.nom; }).join(", ") + ')' : '') + '.</p>' : "") +
+      (donnees.methode_probables ? '<p>Les solutions les plus probables rangent ces familles d’abord par précédent réel : ce qui a déjà été appliqué ailleurs et ce que ça a donné, puis ce qui a été essayé avec des résultats discutés, puis ce qui séduit sans avoir jamais été essayé. Le précédent est jugé par une IA locale puis relu par une seconde ; il se vérifie sur pièces avant d’être cité.</p>' : '') +
       ((donnees.cartes || []).length ? '<p>La carte des maires (' + donnees.cartes.map(function (c) { return c.nom; }).join(", ") + ') croise les parrainages 2017 et 2022 du Conseil constitutionnel avec le répertoire public des élus ; elle ne nomme personne, ni maire ni parrain, et ne dit rien du travail du comité.</p>' : '') +
       '<p style="margin:0">Page construite le ' + dateFr(donnees.date_construction) + ' par un programme ; les chiffres et les graphiques sont comptés, pas écrits à la main.</p></div>' +
       '<div class="carte"><h3>Ce que la page ne fait pas</h3>' +
-      '<p>Elle ne collecte rien : pas de mesure d’audience, pas de compte, rien chargé du réseau à part les liens vers npolony.fr. Les notes et le département choisi restent dans ce téléphone.</p>' +
+      '<p>Elle ne collecte rien : pas de mesure d’audience, pas de compte, rien chargé du réseau ; elle ne fait que proposer des liens, vers npolony.fr et vers la mesure des chaînes. Les notes et le département choisi restent dans ce téléphone.</p>' +
+      '<p>Elle n’analyse pas les médias : <a href="' + donnees.url_chaines + '" rel="noopener" target="_blank">Ce que disent les chaînes</a>, la mesure de ce dont parlent CNews, BFM, Europe 1 et franceinfo, est publiée à part par Mani & Cie, bureau d’études indépendant de tout parti, avec sa méthode et ses données ; eTract y renvoie depuis le condensé des rubriques qu’elle mesure.</p>' +
       '<p style="margin:0">Elle ne porte ni logo ni couleur du mouvement : c’est un outil de lecture et de terrain construit par un bénévole à partir de contributions publiques. Rien n’est publié au nom de la campagne sans l’accord du comité.</p></div>' +
       '<div class="boutons"><a class="bouton secondaire" href="' + donnees.url_cahier + '" rel="noopener" target="_blank">Le cahier sur npolony.fr</a>' +
       '<a class="bouton" href="' + donnees.url_don + '" rel="noopener" target="_blank">Soutenir</a></div>' +
@@ -792,6 +838,7 @@
     else if (chemin === "programme") { route = "programme"; afficherProgramme(); }
     else if (chemin === "2019-et-2026") { route = "2019-et-2026"; afficher20192026(parametres); }
     else if (chemin === "condense") { route = "condense"; afficherCondense(); }
+    else if (chemin === "bilan") { route = "bilan"; afficherBilan(); }
     else if (chemin === "carte") { route = "carte"; afficherCarte(parametres); }
     else if (chemin === "a-propos") { route = "a-propos"; afficherAPropos(); }
     else afficherAccueil();
@@ -803,7 +850,7 @@
     window.scrollTo(0, 0);
   }
 
-  fetch("donnees.json?v=999823cf23").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("donnees.json?v=4fd072fbd7").then(function (r) { return r.json(); }).then(function (d) {
     donnees = d;
     document.title = d.titre;
     // les contributions arrivent en tableau plat [numéro, titre, indice de rubrique, soutiens, indice de département]
